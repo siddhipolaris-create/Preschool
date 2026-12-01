@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Nunito", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-brand-navy: #003b8e;
+  --color-brand-blue: #0b5ed7;
+  --color-brand-sky: #38bdf8;
+  --color-brand-sky-soft: #e0f5fe;
+  --color-brand-yellow: #ffd426;
+  --color-brand-green: #16a34a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Soft playful cloud/dot pattern */
+.bg-star-pattern {
+  background-image: radial-gradient(rgba(11, 94, 215, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 212, 38, 0.16) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.card-playful {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-playful:hover {
+  transform: translateY(-4px);
+}
