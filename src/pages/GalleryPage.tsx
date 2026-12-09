@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Camera, ExternalLink, Image as ImageIcon, PlayCircle, X } from 'lucide-react';
-import { GALLERY_ITEMS, SCHOOL_INFO, type GalleryItem } from '../data/schoolData';
+import { Camera, ExternalLink, PlayCircle, X } from 'lucide-react';
+import { GALLERY_ITEMS, SCHOOL_INFO, SCHOOL_VIDEOS, type GalleryItem } from '../data/schoolData';
 import { AdmissionBanner } from '../components/AdmissionBanner';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
@@ -9,12 +9,13 @@ import { SectionHeader } from '../components/SectionHeader';
 
 const GALLERY_FILTERS: Array<'All' | GalleryItem['category']> = [
   'All',
-  'Classroom Activities',
-  'Art & Craft',
-  'Festival Celebrations',
-  'Birthday Celebrations',
-  'Activity Centre',
-  'Teachers & Students',
+  'First Day & Yoga Day',
+  'Ashadhi Ekadashi',
+  'Nag Panchami',
+  'Independence Day',
+  'Rakhi',
+  'Diwali',
+  'Shiv Jayanti',
 ];
 
 export const GalleryPage: React.FC = () => {
@@ -30,13 +31,13 @@ export const GalleryPage: React.FC = () => {
     <div>
       <PageTitle
         title="Gallery"
-        description="Browse classroom activities, art and craft, festival celebrations, birthday moments, Activity Centre fun, and Little Stars YouTube videos."
+        description="Browse real photos and videos from Little Stars Preschool celebrations: First Day of School, Yoga Day, Ashadhi Ekadashi, Nag Panchami, Independence Day, Rakhi, Diwali, and Shiv Jayanti."
       />
 
       <PageHero
         badge="Photo & Video Gallery"
         title="Smiles, Creativity, and Happy School Memories"
-        subtitle="Explore moments from our classrooms, art tables, festival celebrations, and Activity Centre. Real school photographs can be swapped in anytime."
+        subtitle="Real moments captured across our June-to-March academic year celebrations, joyful activities, and cultural events."
         currentPage="Gallery"
       />
 
@@ -47,12 +48,12 @@ export const GalleryPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Camera className="w-4 h-4 text-brand-blue shrink-0" />
               <span>
-                <strong>Placeholder Visuals Active:</strong> These custom storybook illustrations
-                showcase our classroom scenes until the school uploads its actual photo archive.
+                <strong>Little Stars Celebration Moments:</strong> Filter by celebration to browse
+                real classroom photos arranged in our academic year sequence.
               </span>
             </div>
             <span className="px-3 py-1 rounded-full bg-white text-brand-blue font-bold border border-sky-200">
-              Tap any card to view larger
+              Tap any photo to view larger
             </span>
           </div>
 
@@ -92,12 +93,6 @@ export const GalleryPage: React.FC = () => {
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-xs">
                     {item.category}
                   </div>
-                  {item.isPlaceholderPhoto && (
-                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-brand-navy/80 text-white text-[11px] font-semibold inline-flex items-center gap-1">
-                      <ImageIcon className="w-3 h-3" />
-                      <span>Illustrated Placeholder</span>
-                    </div>
-                  )}
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-xl font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
@@ -111,64 +106,46 @@ export const GalleryPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Video / YouTube Showcase */}
+      {/* Celebration Videos & YouTube Showcase */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-sky-50/70 bg-star-pattern">
         <div className="max-w-7xl mx-auto space-y-10">
           <SectionHeader
-            badge="YouTube Videos"
+            badge="Celebration Videos"
             title="Watch Little Stars in Action"
-            subtitle="Visit our official YouTube channel to see joyful classroom rhymes, festival celebrations, and student performances."
+            subtitle="Play our school celebration videos right here or visit our official YouTube channel for even more joyful performances."
           />
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Classroom Rhymes & Action Songs',
-                desc: 'Fun singing, movement, and joyful interaction with our teachers.',
-                thumb: '/images/hero-learning.jpg',
-              },
-              {
-                title: 'Festival & Cultural Performances',
-                desc: 'Highlights from Ganesh Chaturthi, Bhondla, Annual Day, and National Days.',
-                thumb: '/images/festival-celebration.jpg',
-              },
-              {
-                title: 'Art, Craft & Activity Centre Fun',
-                desc: 'Little stars enjoying painting, sensory games, and creative projects.',
-                thumb: '/images/creative-activities.jpg',
-              },
-            ].map((vid) => (
-              <a
-                key={vid.title}
-                href={SCHOOL_INFO.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-white rounded-[2rem] border-2 border-sky-100 overflow-hidden shadow-sm card-playful flex flex-col"
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SCHOOL_VIDEOS.map((vid) => (
+              <div
+                key={vid.id}
+                className="bg-white rounded-[2rem] border-2 border-sky-100 overflow-hidden shadow-sm card-playful flex flex-col"
               >
-                <div className="relative h-48 overflow-hidden bg-slate-900">
-                  <img
-                    src={vid.thumb}
-                    alt={vid.title}
-                    className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-brand-navy/30 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                      <PlayCircle className="w-8 h-8" />
-                    </div>
-                  </div>
+                <div className="relative bg-slate-950">
+                  <video
+                    controls
+                    preload="metadata"
+                    poster={vid.poster}
+                    className="w-full h-60 object-cover"
+                  >
+                    <source src={vid.src} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-xs pointer-events-none">
+                    {vid.month}
+                  </span>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue mb-1">
+                      <PlayCircle className="w-4 h-4" />
+                      <span>School Celebration Video</span>
+                    </div>
                     <h3 className="font-display text-lg font-bold text-brand-navy">{vid.title}</h3>
                     <p className="text-sm text-slate-600 mt-1">{vid.desc}</p>
                   </div>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-red-600">
-                    <YouTubeIcon className="w-4 h-4" />
-                    <span>Watch on {SCHOOL_INFO.youtubeHandle}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </div>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
 
@@ -180,7 +157,7 @@ export const GalleryPage: React.FC = () => {
               className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-base shadow-lg transition-transform hover:-translate-y-0.5"
             >
               <YouTubeIcon className="w-5 h-5" />
-              <span>Visit Little Stars YouTube Channel</span>
+              <span>Visit Little Stars YouTube Channel ({SCHOOL_INFO.youtubeHandle})</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
@@ -204,7 +181,7 @@ export const GalleryPage: React.FC = () => {
               <img
                 src={selectedItem.image}
                 alt={selectedItem.title}
-                className="w-full max-h-[65vh] object-cover"
+                className="w-full max-h-[70vh] object-contain bg-slate-950"
               />
               <button
                 type="button"

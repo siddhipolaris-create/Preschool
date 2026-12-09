@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original raw source photos (served copies live in public/media/events/)
+little star photos/

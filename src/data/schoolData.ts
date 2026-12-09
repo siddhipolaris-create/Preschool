@@ -45,11 +45,24 @@ export interface LearningArea {
 export interface SchoolEvent {
   id: string;
   title: string;
+  month:
+    | 'June'
+    | 'July'
+    | 'August'
+    | 'September'
+    | 'October'
+    | 'November'
+    | 'December'
+    | 'January'
+    | 'February'
+    | 'March';
   category: 'Cultural & Festival' | 'National Day' | 'School Tradition' | 'Creative & Annual';
   seasonOrTiming: string;
   description: string;
   learningOutcome: string;
   accent: 'yellow' | 'blue' | 'green' | 'sky';
+  photos?: string[];
+  videos?: { src: string; title: string }[];
 }
 
 export interface TeamMemberPlaceholder {
@@ -68,16 +81,26 @@ export interface GalleryItem {
   id: string;
   title: string;
   category:
-    | 'Classroom Activities'
-    | 'Art & Craft'
-    | 'Festival Celebrations'
-    | 'Birthday Celebrations'
-    | 'Activity Centre'
-    | 'Teachers & Students';
+    | 'First Day & Yoga Day'
+    | 'Ashadhi Ekadashi'
+    | 'Nag Panchami'
+    | 'Independence Day'
+    | 'Rakhi'
+    | 'Diwali'
+    | 'Shiv Jayanti';
   caption: string;
   image: string;
   isPlaceholderPhoto: boolean;
   aspect?: 'wide' | 'square';
+}
+
+export interface SchoolVideoItem {
+  id: string;
+  title: string;
+  month: string;
+  desc: string;
+  src: string;
+  poster: string;
 }
 
 /**
@@ -97,7 +120,7 @@ export const SCHOOL_INFO = {
   address: '596/597, Kasba Peth, Near Gundacha Ganpati, Pune – 11',
   shortLocation: 'Kasba Peth, Pune – 11',
   preschoolAgeRange: '2 – 6 Years',
-  activityCentreAgeRange: '1 Year 9 Months – 4 Years',
+  activityCentreAgeRange: '2 – 4 Years',
   boardNote: 'CBSE-aligned Early Foundation (Play-way & Holistic Learning)',
   youtubeUrl: 'https://youtube.com/@littlestarspre-primary-school',
   youtubeHandle: '@littlestarspre-primary-school',
@@ -432,165 +455,350 @@ export const LEARNING_PAGE_MODULES: LearningArea[] = [
   },
 ];
 
+/**
+ * Academic Year Celebrations — strictly ordered June to March as per school calendar.
+ */
 export const SCHOOL_EVENTS: SchoolEvent[] = [
+  // JUNE
   {
-    id: 'welcoming-students',
-    title: 'Welcoming New Students',
+    id: 'first-day-of-school',
+    title: 'First Day of School',
+    month: 'June',
     category: 'School Tradition',
-    seasonOrTiming: 'Start of Academic Year',
+    seasonOrTiming: 'June',
     description:
-      'Warm, smiling welcomes with tilak, joyful decorations, and gentle bonding activities to help little stars feel right at home on day one.',
-    learningOutcome: 'Emotional comfort, trust & belonging',
+      'Warm, smiling welcomes with aarti, tilak, balloon photo frame, finger-print tree art, and joyful classroom activities to help every child feel at home.',
+    learningOutcome: 'Emotional comfort, trust & joyful belonging',
+    accent: 'sky',
+    photos: ['/media/events/first-day-1.jpeg'],
+    videos: [{ src: '/media/events/first-day-video.mp4', title: 'First Day of School Welcome Video' }],
+  },
+  {
+    id: 'yoga-day',
+    title: 'Yoga Day',
+    month: 'June',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'June',
+    description:
+      'Little stars practising simple yoga postures, tree pose, stretching, and calm relaxation together on mats for healthy bodies and happy minds.',
+    learningOutcome: 'Balance, flexibility & mindful breathing',
+    accent: 'green',
+    photos: [
+      '/media/events/yoga-day-1.jpeg',
+      '/media/events/yoga-day-2.jpeg',
+      '/media/events/yoga-day-3.jpeg',
+    ],
+  },
+
+  // JULY
+  {
+    id: 'ashadhi-ekadashi',
+    title: 'Ashadhi Ekadashi Celebration',
+    month: 'July',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'July',
+    description:
+      'A vibrant Palkhi Sohala inside Little Stars with young Varkaris in traditional attire, saffron flags, taal, abhangs, and joyful group ringan.',
+    learningOutcome: 'Devotion, rhythm & Maharashtra cultural heritage',
+    accent: 'yellow',
+    photos: [
+      '/media/events/ashadhi-ekadashi-1.jpeg',
+      '/media/events/ashadhi-ekadashi-2.jpeg',
+    ],
+    videos: [
+      {
+        src: '/media/events/ashadhi-ekadashi-video.mp4',
+        title: 'Ashadhi Ekadashi Palkhi Sohala Video',
+      },
+    ],
+  },
+
+  // AUGUST
+  {
+    id: 'nag-panchami',
+    title: 'Nag Panchami',
+    month: 'August',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'August',
+    description:
+      'Traditional puja with flowers and diya alongside hands-on clay modelling where teachers guide children in shaping cute clay snakes.',
+    learningOutcome: 'Fine motor clay skills, reverence for nature & tradition',
+    accent: 'blue',
+    photos: ['/media/events/nag-panchami-1.jpeg', '/media/events/nag-panchami-2.jpeg'],
+    videos: [
+      { src: '/media/events/nag-panchami-video.mp4', title: 'Nag Panchami Clay Activity Video' },
+    ],
+  },
+  {
+    id: 'independence-day',
+    title: 'Independence Day',
+    month: 'August',
+    category: 'National Day',
+    seasonOrTiming: 'August',
+    description:
+      'Children dressed in tricolour hues wearing Jai Hind badges, creating 15th August posters, and dancing together to "Nanha Munna Rahi Hoon".',
+    learningOutcome: 'Patriotism, unity & confident participation',
+    accent: 'green',
+    photos: [
+      '/media/events/independence-day-1.jpeg',
+      '/media/events/independence-day-2.jpeg',
+    ],
+    videos: [
+      {
+        src: '/media/events/independence-day-video.mp4',
+        title: 'Independence Day Celebration Dance',
+      },
+    ],
+  },
+  {
+    id: 'gurupournima',
+    title: 'Gurupournima',
+    month: 'August',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'August',
+    description:
+      'Honouring teachers and elders with gratitude, prayers, flowers, and warm stories about respect and lifelong learning.',
+    learningOutcome: 'Gratitude, respect & good values',
+    accent: 'yellow',
+  },
+
+  // SEPTEMBER
+  {
+    id: 'rakhi',
+    title: 'Rakhi',
+    month: 'September',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'September',
+    description:
+      'Joyful Raksha Bandhan celebration where classmates tie rakhis to one another with traditional aarti thali, kumkum, and sweet treats.',
+    learningOutcome: 'Affection, sharing & bond of care',
+    accent: 'blue',
+    photos: ['/media/events/rakhi-1.jpeg', '/media/events/rakhi-2.jpeg'],
+  },
+  {
+    id: 'janmashtami',
+    title: 'Janmashtami',
+    month: 'September',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'September',
+    description:
+      'Playful Dahi Handi celebrations, flute crafts, and joyful stories of little Krishna that fill the classrooms with smiles.',
+    learningOutcome: 'Joyful storytelling & cultural rhythm',
     accent: 'sky',
   },
   {
-    id: 'birthdays',
-    title: 'Birthday Celebrations',
+    id: 'teachers-day',
+    title: 'Teachers Day',
+    month: 'September',
     category: 'School Tradition',
-    seasonOrTiming: 'Throughout the Year',
+    seasonOrTiming: 'September',
     description:
-      'Every child feels cherished on their special day with warm wishes, classroom songs, cheerful memories, and friendly sharing with classmates.',
-    learningOutcome: 'Self-worth, friendship & joy of sharing',
+      'A heartwarming day celebrating the love, patience, and personal care shared between our teachers and every little star.',
+    learningOutcome: 'Appreciation, warmth & teacher-child bond',
     accent: 'yellow',
   },
   {
-    id: 'makar-sankranti',
-    title: 'Makar Sankranti',
+    id: 'ganpati',
+    title: 'Ganpati',
+    month: 'September',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'September',
+    description:
+      'Right near Gundacha Ganpati in Kasba Peth, children celebrate Bappa with eco-friendly clay fun, aarti, modak stories, and devotion.',
+    learningOutcome: 'Devotion, creativity & community spirit',
+    accent: 'green',
+  },
+
+  // OCTOBER
+  {
+    id: 'navratri-kanyapujan-bhondla',
+    title: 'Navratri, Kanyapujan, Bhondla',
+    month: 'October',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'October',
+    description:
+      'Nine days of festive colour, Kanyapujan blessings, and traditional Bhondla circles with rhythmic Marathi folk songs and khirapat.',
+    learningOutcome: 'Folk rhythm, respect & festive togetherness',
+    accent: 'sky',
+  },
+  {
+    id: 'dasra',
+    title: 'Dasra',
+    month: 'October',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'October',
+    description:
+      'Celebrating Dussehra with Saraswati Puja, apta leaves exchange, and stories of goodness prevailing over negativity.',
+    learningOutcome: 'Reverence for learning & positive values',
+    accent: 'yellow',
+  },
+
+  // NOVEMBER
+  {
+    id: 'diwali',
+    title: 'Diwali',
+    month: 'November',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'November',
+    description:
+      'Vibrant paper-fan diyas, Saraswati-Laxmi puja, miniature killa fort display, rangoli, and supervised sparkler smiles with teachers.',
+    learningOutcome: 'Creativity, cultural pride & safe festival joy',
+    accent: 'yellow',
+    photos: ['/media/events/diwali-1.jpeg', '/media/events/diwali-2.jpeg'],
+  },
+
+  // DECEMBER
+  {
+    id: 'fancy-dress',
+    title: 'Fancy Dress',
+    month: 'December',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'December',
+    description:
+      'Children step onto the classroom stage dressed as favourite characters, helpers, animals, and leaders—speaking a few proud lines.',
+    learningOutcome: 'Stage confidence, imagination & speaking skills',
+    accent: 'blue',
+  },
+  {
+    id: 'sports-day',
+    title: 'Sports Day',
+    month: 'December',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'December',
+    description:
+      'Cheerful races, obstacle fun, balancing games, and team cheering that celebrate participation and active movement.',
+    learningOutcome: 'Gross motor agility, sportsmanship & joy',
+    accent: 'green',
+  },
+  {
+    id: 'christmas',
+    title: 'Christmas',
+    month: 'December',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'December',
+    description:
+      'Star and Christmas tree crafts, cheerful jingles, festive dress-up, and lessons on kindness and spreading cheer.',
+    learningOutcome: 'Inclusion, generosity & festive fun',
+    accent: 'sky',
+  },
+
+  // JANUARY
+  {
+    id: 'annual-concert',
+    title: 'Annual Concert',
+    month: 'January',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'January',
+    description:
+      'Our joyful annual stage celebration where every child gets an encouraging moment to sing, dance, and shine in front of proud families.',
+    learningOutcome: 'Stage confidence, teamwork & lasting memories',
+    accent: 'yellow',
+  },
+  {
+    id: 'makar-sankrant',
+    title: 'Makar Sankrant',
+    month: 'January',
     category: 'Cultural & Festival',
     seasonOrTiming: 'January',
     description:
-      'Colourful kite crafts, sweet traditional greetings ("Tilgul ghya, god god bola"), and festive dress-up filled with warmth and smiles.',
+      'Colourful kite crafts, traditional dress-up, and sweet greetings ("Tilgul ghya, god god bola") shared warmly with friends.',
     learningOutcome: 'Sweet speech, sharing & seasonal culture',
     accent: 'blue',
   },
   {
     id: 'republic-day',
     title: 'Republic Day',
+    month: 'January',
     category: 'National Day',
-    seasonOrTiming: '26th January',
+    seasonOrTiming: 'January',
     description:
-      'Tri-colour crafts, patriotic songs, flag respect, and age-appropriate stories that nurture early pride and love for India.',
+      'Tri-colour crafts, patriotic songs, flag respect, and age-appropriate stories nurturing early love and pride for India.',
     learningOutcome: 'National pride, unity & civic respect',
     accent: 'green',
+  },
+
+  // FEBRUARY
+  {
+    id: 'field-trip',
+    title: 'Field Trip',
+    month: 'February',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'February',
+    description:
+      'Exciting guided outdoor observation visits where children explore nature, community helpers, and the world beyond the classroom.',
+    learningOutcome: 'Curiosity, observation & real-world discovery',
+    accent: 'sky',
   },
   {
     id: 'shiv-jayanti',
     title: 'Shiv Jayanti',
+    month: 'February',
     category: 'Cultural & Festival',
     seasonOrTiming: 'February',
     description:
-      'Celebrating Chhatrapati Shivaji Maharaj through inspiring stories of bravery, kindness, leadership, and traditional Maharashtrian pride.',
-    learningOutcome: 'Courage, values & Maharashtra heritage',
+      'Celebrating Chhatrapati Shivaji Maharaj with children dressed in white & saffron, traditional attire, saffron flags, and inspiring stories of courage.',
+    learningOutcome: 'Bravery, leadership values & Maharashtra heritage',
     accent: 'yellow',
+    photos: ['/media/events/shiv-jayanti-1.jpeg', '/media/events/shiv-jayanti-2.jpeg'],
+    videos: [
+      { src: '/media/events/shiv-jayanti-video.mp4', title: 'Shiv Jayanti Celebration Video' },
+    ],
   },
   {
+    id: 'fun-week',
+    title: 'Fun Week',
+    month: 'February',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'February',
+    description:
+      'A joyful themed week packed with colour days, playful games, music, crafts, and cheerful surprises for every classroom.',
+    learningOutcome: 'Creativity, friendship & joyful learning',
+    accent: 'blue',
+  },
+  {
+    id: 'puppet-show',
+    title: 'Puppet Show',
+    month: 'February',
+    category: 'Creative & Annual',
+    seasonOrTiming: 'February',
+    description:
+      'Interactive storytelling with colourful puppets that spark listening skills, laughter, imagination, and moral values.',
+    learningOutcome: 'Listening, imagination & language delight',
+    accent: 'green',
+  },
+
+  // MARCH
+  {
     id: 'holi',
-    title: 'Holi Celebration',
+    title: 'Holi',
+    month: 'March',
     category: 'Cultural & Festival',
     seasonOrTiming: 'March',
     description:
-      'Safe, joyful celebration with natural flower petals, colour-recognition games, and festive music celebrating spring.',
-    learningOutcome: 'Sensory colour joy & safe celebration',
+      'Welcoming spring with joyful stories, safe flower-petal celebrations, and festive songs together.',
+    learningOutcome: 'Seasonal awareness & joyful togetherness',
     accent: 'sky',
   },
   {
-    id: 'gudi-padwa',
-    title: 'Gudi Padwa',
+    id: 'rangpanchami',
+    title: 'Rangpanchami',
+    month: 'March',
     category: 'Cultural & Festival',
-    seasonOrTiming: 'March / April',
+    seasonOrTiming: 'March',
     description:
-      'Welcoming the Marathi New Year with miniature decorative Gudis, mango leaf crafts, and traditional festive attire.',
+      'Safe, child-friendly colour play and vibrant spring activities filled with laughter and friendship.',
+    learningOutcome: 'Colour recognition & safe group play',
+    accent: 'yellow',
+  },
+  {
+    id: 'gudhi-padwa',
+    title: 'Gudhi Padwa',
+    month: 'March',
+    category: 'Cultural & Festival',
+    seasonOrTiming: 'March',
+    description:
+      'Welcoming the Marathi New Year with miniature decorative Gudhis, mango-leaf crafts, and traditional festive attire.',
     learningOutcome: 'New beginnings & Marathi traditions',
-    accent: 'yellow',
-  },
-  {
-    id: 'independence-day',
-    title: 'Independence Day',
-    category: 'National Day',
-    seasonOrTiming: '15th August',
-    description:
-      'Little stars dressed in tricolour hues participate in rhymes, flag activities, and cheerful celebrations of freedom.',
-    learningOutcome: 'Patriotism, confidence & participation',
-    accent: 'green',
-  },
-  {
-    id: 'raksha-bandhan',
-    title: 'Raksha Bandhan',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'August',
-    description:
-      'Children craft handmade rakhis and tie them in class, learning about affection, care, and looking out for one another.',
-    learningOutcome: 'Fine motor craft & bond of care',
-    accent: 'blue',
-  },
-  {
-    id: 'janmashtami',
-    title: 'Janmashtami',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'August / September',
-    description:
-      'Playful Dahi Handi celebrations, flute crafts, and joyful stories of little Krishna that delight the whole preschool.',
-    learningOutcome: 'Joyful storytelling & cultural rhythm',
-    accent: 'sky',
-  },
-  {
-    id: 'ganesh-chaturthi',
-    title: 'Ganesh Chaturthi',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'August / September',
-    description:
-      'Right near Gundacha Ganpati in Kasba Peth, children celebrate Bappa with clay activities, aarti, modak stories, and devotion.',
-    learningOutcome: 'Devotion, eco-friendly craft & community spirit',
-    accent: 'yellow',
-  },
-  {
-    id: 'bhondla',
-    title: 'Bhondla',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'Navratri Season',
-    description:
-      'Traditional Bhondla circles around the elephant motif with rhythmic Marathi folk songs, clapping games, and festive khirapat.',
-    learningOutcome: 'Rhythm, folk culture & group joy',
-    accent: 'green',
-  },
-  {
-    id: 'diwali',
-    title: 'Diwali Celebration',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'October / November',
-    description:
-      'Lantern-making, diya painting, colourful rangoli designs, and safe, sparkling festival mornings full of warmth and light.',
-    learningOutcome: 'Creativity, light over darkness & togetherness',
-    accent: 'yellow',
-  },
-  {
-    id: 'christmas',
-    title: 'Christmas',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'December',
-    description:
-      'Star and Christmas tree crafts, cheerful jingles, red-and-white dress-up, and lessons on kindness and spreading cheer.',
-    learningOutcome: 'Inclusion, generosity & festive fun',
-    accent: 'blue',
-  },
-  {
-    id: 'annual-celebrations',
-    title: 'Annual Celebrations',
-    category: 'Creative & Annual',
-    seasonOrTiming: 'Annual Highlight',
-    description:
-      'Every child gets an encouraging moment to shine on stage—singing, dancing, reciting, and celebrating their growth with proud parents.',
-    learningOutcome: 'Stage confidence, teamwork & proud memories',
-    accent: 'sky',
-  },
-  {
-    id: 'seasonal-activities',
-    title: 'Cultural & Seasonal Activities',
-    category: 'Creative & Annual',
-    seasonOrTiming: 'All Year Round',
-    description:
-      'Colour days, monsoon raincoat fun, fruit & vegetable days, grandparents/family moments, and nature-inspired seasonal themes.',
-    learningOutcome: 'Curiosity about seasons, healthy habits & joy',
     accent: 'green',
   },
 ];
@@ -668,70 +876,175 @@ export const TEAM_MEMBERS: TeamMemberPlaceholder[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-1',
-    title: 'Joyful Classroom Circle Time',
-    category: 'Classroom Activities',
-    caption: 'Interactive storytelling and personal teacher guidance in our cozy classroom.',
-    image: '/images/hero-learning.jpg',
-    isPlaceholderPhoto: true,
-    aspect: 'wide',
+    id: 'gal-first-day-1',
+    title: 'My First Day at Little Stars',
+    category: 'First Day & Yoga Day',
+    caption: 'Warm welcome with colourful balloons and our "My First Day" Little Stars frame (June).',
+    image: '/media/events/first-day-1.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-2',
-    title: 'Rainbow Painting & Paper Craft',
-    category: 'Art & Craft',
-    caption: 'Little hands exploring colours, crayons, and creative expression.',
-    image: '/images/creative-activities.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-yoga-1',
+    title: 'Yoga Day — Tree Pose Balance',
+    category: 'First Day & Yoga Day',
+    caption: 'Little stars practising Vrikshasana balance and focus on yoga mats (June).',
+    image: '/media/events/yoga-day-1.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-3',
-    title: 'Indian Festival Celebrations',
-    category: 'Festival Celebrations',
-    caption: 'Celebrating Diwali, Ganesh Chaturthi, Gudi Padwa, and Bhondla with joy.',
-    image: '/images/festival-celebration.jpg',
-    isPlaceholderPhoto: true,
-    aspect: 'wide',
+    id: 'gal-yoga-2',
+    title: 'Yoga Day — Morning Stretch',
+    category: 'First Day & Yoga Day',
+    caption: 'Guided forward-bend stretches and healthy movement together in class (June).',
+    image: '/media/events/yoga-day-2.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-4',
-    title: 'Activity Centre Sensory Play',
-    category: 'Activity Centre',
-    caption: 'Age-friendly sensory toys, music, and movement for ages 1 year 9 months to 4 years.',
-    image: '/images/activity-centre.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-yoga-3',
+    title: 'Yoga Day — Star Circle Relaxation',
+    category: 'First Day & Yoga Day',
+    caption: 'Calm relaxation in a cheerful star circle after yoga exercises (June).',
+    image: '/media/events/yoga-day-3.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-5',
-    title: 'Birthday Smiles & Sharing',
-    category: 'Birthday Celebrations',
-    caption: 'Making every child feel special on their birthday with warm wishes from friends.',
-    image: '/images/festival-celebration.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-ashadhi-1',
+    title: 'Ashadhi Ekadashi — Little Varkaris',
+    category: 'Ashadhi Ekadashi',
+    caption: 'Children dressed in traditional Varkari attire singing bhajans with teachers (July).',
+    image: '/media/events/ashadhi-ekadashi-1.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-6',
-    title: 'Teachers Guiding Little Stars',
-    category: 'Teachers & Students',
-    caption: 'Personal attention from our 4 teachers and 2 helpers in every small batch.',
-    image: '/images/hero-learning.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-ashadhi-2',
+    title: 'Ashadhi Ekadashi — Palkhi Procession',
+    category: 'Ashadhi Ekadashi',
+    caption: 'Festive Palkhi celebration with saffron flags and joyful traditional dress (July).',
+    image: '/media/events/ashadhi-ekadashi-2.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-7',
-    title: 'Fine Motor & Puzzle Discovery',
-    category: 'Classroom Activities',
-    caption: 'Wooden blocks, sorting games, and puzzles for logical thinking.',
-    image: '/images/creative-activities.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-nag-1',
+    title: 'Nag Panchami — Traditional Puja',
+    category: 'Nag Panchami',
+    caption: 'Flower garlands, diya, and traditional Nag Panchami worship in school (August).',
+    image: '/media/events/nag-panchami-1.jpeg',
+    isPlaceholderPhoto: false,
   },
   {
-    id: 'gal-8',
-    title: 'Music, Rhymes & Movement',
-    category: 'Activity Centre',
-    caption: 'Happy rhythm and movement sessions building confidence and coordination.',
-    image: '/images/activity-centre.jpg',
-    isPlaceholderPhoto: true,
+    id: 'gal-nag-2',
+    title: 'Nag Panchami — Jasmine Garland Setup',
+    category: 'Nag Panchami',
+    caption: 'Close-up of the sacred Nag Panchami puja decorated with fresh mogra flowers (August).',
+    image: '/media/events/nag-panchami-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-ind-1',
+    title: 'Independence Day — Jai Hind Badges',
+    category: 'Independence Day',
+    caption: 'Tricolour badges prepared for our proud little stars on 15th August (August).',
+    image: '/media/events/independence-day-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-ind-2',
+    title: 'Independence Day — Tricolour Poster',
+    category: 'Independence Day',
+    caption: 'Handmade 15th August Independence Day map and peace dove artwork (August).',
+    image: '/media/events/independence-day-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-rakhi-1',
+    title: 'Rakhi Celebration in Class',
+    category: 'Rakhi',
+    caption: 'Students tying rakhis joyfully and celebrating friendship and care (September).',
+    image: '/media/events/rakhi-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-rakhi-2',
+    title: 'Rakhi Puja Thali & Treats',
+    category: 'Rakhi',
+    caption: 'Festive aarti thali, colourful rakhis, and sweet treats arranged for children (September).',
+    image: '/media/events/rakhi-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-diwali-1',
+    title: 'Diwali Puja & Killa Display',
+    category: 'Diwali',
+    caption: 'Paper-fan diyas, Saraswati-Laxmi puja, rangoli, and miniature killa fort (November).',
+    image: '/media/events/diwali-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-diwali-2',
+    title: 'Diwali Sparkler Smiles',
+    category: 'Diwali',
+    caption: 'Safe, joyful Diwali celebration with teachers and smiling little stars (November).',
+    image: '/media/events/diwali-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-shiv-1',
+    title: 'Shiv Jayanti — Traditional Attire',
+    category: 'Shiv Jayanti',
+    caption: 'Little stars dressed in royal Shivaji Maharaj and traditional attire (February).',
+    image: '/media/events/shiv-jayanti-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-shiv-2',
+    title: 'Shiv Jayanti — Group Celebration',
+    category: 'Shiv Jayanti',
+    caption: 'Children in white & saffron holding flags in honour of Shiv Jayanti (February).',
+    image: '/media/events/shiv-jayanti-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+];
+
+export const SCHOOL_VIDEOS: SchoolVideoItem[] = [
+  {
+    id: 'vid-first-day',
+    title: 'First Day of School Welcome',
+    month: 'June',
+    desc: 'Tilak welcome, finger-print tree art, and joyful classroom moments on Day 1.',
+    src: '/media/events/first-day-video.mp4',
+    poster: '/media/events/first-day-1.jpeg',
+  },
+  {
+    id: 'vid-ashadhi',
+    title: 'Ashadhi Ekadashi Palkhi Sohala',
+    month: 'July',
+    desc: 'Little Varkaris celebrating Palkhi Sohala with abhangs, taal, and ringan.',
+    src: '/media/events/ashadhi-ekadashi-video.mp4',
+    poster: '/media/events/ashadhi-ekadashi-2.jpeg',
+  },
+  {
+    id: 'vid-nag-panchami',
+    title: 'Nag Panchami Clay Activity',
+    month: 'August',
+    desc: 'Teachers guiding children to mould clay snakes with excitement and care.',
+    src: '/media/events/nag-panchami-video.mp4',
+    poster: '/media/events/nag-panchami-1.jpeg',
+  },
+  {
+    id: 'vid-independence',
+    title: 'Independence Day Patriotic Dance',
+    month: 'August',
+    desc: 'Little stars performing "Nanha Munna Rahi Hoon" in tricolour outfits.',
+    src: '/media/events/independence-day-video.mp4',
+    poster: '/media/events/independence-day-1.jpeg',
+  },
+  {
+    id: 'vid-shiv-jayanti',
+    title: 'Shiv Jayanti Celebration',
+    month: 'February',
+    desc: 'Proud chants and festive celebration of Chhatrapati Shivaji Maharaj.',
+    src: '/media/events/shiv-jayanti-video.mp4',
+    poster: '/media/events/shiv-jayanti-2.jpeg',
   },
 ];
 
