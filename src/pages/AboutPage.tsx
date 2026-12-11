@@ -64,8 +64,8 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="rounded-[2.5rem] bg-sky-50 p-4 border-2 border-sky-100 shadow-lg">
               <img
-                src="/images/hero-learning.jpg"
-                alt="Caring preschool teacher interacting closely with students at Little Stars"
+                src="/media/events/navratri-bhondla-4.jpeg"
+                alt="Teachers and children holding hands in a joyful circle at Little Stars Preschool"
                 className="w-full h-80 sm:h-96 object-cover rounded-[2rem]"
               />
               <div className="mt-4 px-4 py-3 rounded-2xl bg-white border border-sky-100 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -160,8 +160,26 @@ export const AboutPage: React.FC = () => {
           <SectionHeader
             badge="Our Caring Team"
             title="4 Teachers & 2 Loving Helpers"
-            subtitle="Our dedicated team forms the heart of Little Stars. Individual teacher photos and detailed introductions will be updated here once provided by the school."
+            subtitle="Our dedicated team forms the heart of Little Stars, nurturing every child with patience, warmth, and close personal attention."
           />
+
+          <div className="bg-white rounded-[2.5rem] border-2 border-sky-100 p-4 sm:p-6 shadow-md max-w-4xl mx-auto">
+            <div className="rounded-[2rem] overflow-hidden bg-sky-50">
+              <img
+                src="/media/school/team-group.jpeg"
+                alt="Little Stars Preschool team of 4 dedicated teachers and 2 caring helpers"
+                className="w-full h-64 sm:h-96 object-cover object-top"
+              />
+            </div>
+            <div className="pt-4 px-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span className="font-display font-bold text-brand-navy text-base sm:text-lg">
+                Meet the Little Stars Family — 4 Teachers &amp; 2 Caring Helpers
+              </span>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                Warm, Homely Care
+              </span>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {TEAM_MEMBERS.map((member) => (

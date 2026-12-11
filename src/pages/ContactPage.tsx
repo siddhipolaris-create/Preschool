@@ -28,6 +28,13 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-5">
             {/* Address */}
             <div className="rounded-[2rem] bg-sky-50 border-2 border-sky-100 p-6 space-y-3">
+              <div className="h-44 rounded-2xl overflow-hidden border border-sky-100 bg-white">
+                <img
+                  src="/media/events/navratri-bhondla-2.jpeg"
+                  alt="Little Stars Preschool classroom and happy children in Kasba Peth, Pune"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-brand-blue text-white flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />

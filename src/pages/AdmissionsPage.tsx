@@ -48,9 +48,16 @@ export const AdmissionsPage: React.FC = () => {
             {PROGRAMS.map((prog) => (
               <div
                 key={prog.id}
-                className="rounded-3xl bg-sky-50/80 border-2 border-sky-100 p-5 flex flex-col justify-between gap-2 card-playful"
+                className="rounded-3xl bg-sky-50/80 border-2 border-sky-100 p-4 flex flex-col justify-between gap-2 card-playful"
               >
                 <div>
+                  <div className="h-28 rounded-2xl overflow-hidden bg-sky-100 mb-3">
+                    <img
+                      src={prog.image}
+                      alt={`${prog.name} at Little Stars Preschool`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-white text-brand-blue border border-sky-200 text-[11px] font-bold mb-2">
                     {prog.ageGroup}
                   </span>
@@ -212,7 +219,14 @@ export const AdmissionsPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="rounded-[2rem] bg-sky-50 border-2 border-sky-200 p-6 sm:p-7 space-y-3">
+            <div className="rounded-[2rem] bg-sky-50 border-2 border-sky-200 p-6 sm:p-7 space-y-4">
+              <div className="h-44 rounded-2xl overflow-hidden border border-sky-100 bg-white">
+                <img
+                  src="/media/events/navratri-bhondla-1.jpeg"
+                  alt="Little Stars bright, decorated preschool classroom in Kasba Peth"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <h3 className="font-display text-xl font-bold text-brand-navy">
                 School Facilities (Preview)
               </h3>

@@ -81,17 +81,25 @@ export interface GalleryItem {
   id: string;
   title: string;
   category:
+    | 'School & Team'
     | 'First Day & Yoga Day'
     | 'Ashadhi Ekadashi'
     | 'Nag Panchami'
     | 'Independence Day'
+    | 'Gurupournima & Teachers Day'
     | 'Rakhi'
+    | 'Janmashtami'
+    | 'Ganpati'
+    | 'Navratri, Bhondla & Dasra'
     | 'Diwali'
-    | 'Shiv Jayanti';
+    | 'Makar Sankrant'
+    | 'Shiv Jayanti'
+    | 'Gudhi Padwa';
   caption: string;
   image: string;
   isPlaceholderPhoto: boolean;
   aspect?: 'wide' | 'square';
+  fit?: 'cover' | 'contain';
 }
 
 export interface SchoolVideoItem {
@@ -122,8 +130,8 @@ export const SCHOOL_INFO = {
   preschoolAgeRange: '2 – 6 Years',
   activityCentreAgeRange: '2 – 4 Years',
   boardNote: 'CBSE-aligned Early Foundation (Play-way & Holistic Learning)',
-  youtubeUrl: 'https://youtube.com/@littlestarspre-primary-school',
-  youtubeHandle: '@littlestarspre-primary-school',
+  youtubeUrl: 'https://www.youtube.com/@LittleStarsPre-PrimarySchool',
+  youtubeHandle: '@LittleStarsPre-PrimarySchool',
   // Placeholder configuration — update once the school shares its official email & Maps pin
   enquiryEmail: 'admissions@littlestarspune.example.com',
   enquiryEmailConfigured: false,
@@ -185,8 +193,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Early sharing, greeting & social habits',
     ],
     accentColor: 'sky',
-    image: '/images/activity-centre.jpg',
-    photoStatus: 'Illustrated scene — replace with real Play Group classroom photo when provided',
+    image: '/media/events/gurupournima-2.jpeg',
+    photoStatus: 'Play Group little stars during morning prayers & classroom gathering',
   },
   {
     id: 'mini-kg',
@@ -206,8 +214,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Independent eating & neat daily habits',
     ],
     accentColor: 'yellow',
-    image: '/images/creative-activities.jpg',
-    photoStatus: 'Illustrated scene — replace with real Mini KG classroom photo when provided',
+    image: '/media/events/ganpati-3.jpeg',
+    photoStatus: 'Mini KG children enjoying hands-on clay sculpting with teachers',
   },
   {
     id: 'junior-kg',
@@ -227,8 +235,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Show-and-tell confidence & teamwork',
     ],
     accentColor: 'blue',
-    image: '/images/hero-learning.jpg',
-    photoStatus: 'Illustrated scene — replace with real Junior KG classroom photo when provided',
+    image: '/media/events/teachers-day-1.jpeg',
+    photoStatus: 'Classroom learning with phonics, math, Marathi & joyful activities',
   },
   {
     id: 'senior-kg',
@@ -248,8 +256,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Smooth, confident primary school readiness',
     ],
     accentColor: 'green',
-    image: '/images/festival-celebration.jpg',
-    photoStatus: 'Illustrated scene — replace with real Senior KG classroom photo when provided',
+    image: '/media/school/students-group-2.jpeg',
+    photoStatus: 'Confident Little Stars learners smiling together at school',
   },
   {
     id: 'activity-centre',
@@ -269,8 +277,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Safe, loving first-step social environment',
     ],
     accentColor: 'amber',
-    image: '/images/activity-centre.jpg',
-    photoStatus: 'Illustrated scene — replace with real Activity Centre photo when provided',
+    image: '/media/events/navratri-bhondla-3.jpeg',
+    photoStatus: 'Interactive music, movement & joyful group circle play',
   },
 ];
 
@@ -487,6 +495,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       '/media/events/yoga-day-1.jpeg',
       '/media/events/yoga-day-2.jpeg',
       '/media/events/yoga-day-3.jpeg',
+      '/media/events/yoga-day-4.jpeg',
     ],
   },
 
@@ -560,6 +569,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Honouring teachers and elders with gratitude, prayers, flowers, and warm stories about respect and lifelong learning.',
     learningOutcome: 'Gratitude, respect & good values',
     accent: 'yellow',
+    photos: ['/media/events/gurupournima-1.jpeg', '/media/events/gurupournima-2.jpeg'],
   },
 
   // SEPTEMBER
@@ -573,7 +583,12 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Joyful Raksha Bandhan celebration where classmates tie rakhis to one another with traditional aarti thali, kumkum, and sweet treats.',
     learningOutcome: 'Affection, sharing & bond of care',
     accent: 'blue',
-    photos: ['/media/events/rakhi-1.jpeg', '/media/events/rakhi-2.jpeg'],
+    photos: [
+      '/media/events/rakhi-1.jpeg',
+      '/media/events/rakhi-2.jpeg',
+      '/media/events/rakhi-3.jpeg',
+      '/media/events/rakhi-4.jpeg',
+    ],
   },
   {
     id: 'janmashtami',
@@ -585,6 +600,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Playful Dahi Handi celebrations, flute crafts, and joyful stories of little Krishna that fill the classrooms with smiles.',
     learningOutcome: 'Joyful storytelling & cultural rhythm',
     accent: 'sky',
+    photos: ['/media/events/janmashtami-1.jpeg', '/media/events/janmashtami-2.jpeg'],
   },
   {
     id: 'teachers-day',
@@ -596,6 +612,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'A heartwarming day celebrating the love, patience, and personal care shared between our teachers and every little star.',
     learningOutcome: 'Appreciation, warmth & teacher-child bond',
     accent: 'yellow',
+    photos: ['/media/events/teachers-day-1.jpeg'],
   },
   {
     id: 'ganpati',
@@ -607,6 +624,11 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Right near Gundacha Ganpati in Kasba Peth, children celebrate Bappa with eco-friendly clay fun, aarti, modak stories, and devotion.',
     learningOutcome: 'Devotion, creativity & community spirit',
     accent: 'green',
+    photos: [
+      '/media/events/ganpati-3.jpeg',
+      '/media/events/ganpati-1.jpeg',
+      '/media/events/ganpati-2.jpeg',
+    ],
   },
 
   // OCTOBER
@@ -620,6 +642,13 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Nine days of festive colour, Kanyapujan blessings, and traditional Bhondla circles with rhythmic Marathi folk songs and khirapat.',
     learningOutcome: 'Folk rhythm, respect & festive togetherness',
     accent: 'sky',
+    photos: [
+      '/media/events/navratri-bhondla-3.jpeg',
+      '/media/events/navratri-bhondla-1.jpeg',
+      '/media/events/navratri-bhondla-2.jpeg',
+      '/media/events/navratri-bhondla-4.jpeg',
+      '/media/events/navratri-bhondla-5.jpeg',
+    ],
   },
   {
     id: 'dasra',
@@ -631,6 +660,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Celebrating Dussehra with Saraswati Puja, apta leaves exchange, and stories of goodness prevailing over negativity.',
     learningOutcome: 'Reverence for learning & positive values',
     accent: 'yellow',
+    photos: ['/media/events/dasra-1.jpeg'],
   },
 
   // NOVEMBER
@@ -658,6 +688,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Children step onto the classroom stage dressed as favourite characters, helpers, animals, and leaders—speaking a few proud lines.',
     learningOutcome: 'Stage confidence, imagination & speaking skills',
     accent: 'blue',
+    photos: ['/media/events/teachers-day-1.jpeg', '/media/events/janmashtami-1.jpeg'],
   },
   {
     id: 'sports-day',
@@ -669,6 +700,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Cheerful races, obstacle fun, balancing games, and team cheering that celebrate participation and active movement.',
     learningOutcome: 'Gross motor agility, sportsmanship & joy',
     accent: 'green',
+    photos: ['/media/events/yoga-day-4.jpeg', '/media/events/navratri-bhondla-3.jpeg'],
   },
   {
     id: 'christmas',
@@ -680,6 +712,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Star and Christmas tree crafts, cheerful jingles, festive dress-up, and lessons on kindness and spreading cheer.',
     learningOutcome: 'Inclusion, generosity & festive fun',
     accent: 'sky',
+    photos: ['/media/school/students-group-1.jpeg', '/media/events/first-day-1.jpeg'],
   },
 
   // JANUARY
@@ -693,6 +726,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Our joyful annual stage celebration where every child gets an encouraging moment to sing, dance, and shine in front of proud families.',
     learningOutcome: 'Stage confidence, teamwork & lasting memories',
     accent: 'yellow',
+    photos: ['/media/school/students-group-2.jpeg', '/media/school/students-group-1.jpeg'],
   },
   {
     id: 'makar-sankrant',
@@ -704,6 +738,11 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Colourful kite crafts, traditional dress-up, and sweet greetings ("Tilgul ghya, god god bola") shared warmly with friends.',
     learningOutcome: 'Sweet speech, sharing & seasonal culture',
     accent: 'blue',
+    photos: [
+      '/media/events/makar-sankrant-2.jpeg',
+      '/media/events/makar-sankrant-1.jpeg',
+      '/media/events/makar-sankrant-3.jpeg',
+    ],
   },
   {
     id: 'republic-day',
@@ -715,6 +754,11 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Tri-colour crafts, patriotic songs, flag respect, and age-appropriate stories nurturing early love and pride for India.',
     learningOutcome: 'National pride, unity & civic respect',
     accent: 'green',
+    photos: [
+      '/media/events/independence-day-2.jpeg',
+      '/media/events/independence-day-1.jpeg',
+      '/media/events/yoga-day-4.jpeg',
+    ],
   },
 
   // FEBRUARY
@@ -728,6 +772,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Exciting guided outdoor observation visits where children explore nature, community helpers, and the world beyond the classroom.',
     learningOutcome: 'Curiosity, observation & real-world discovery',
     accent: 'sky',
+    photos: ['/media/school/students-group-1.jpeg', '/media/school/team-group.jpeg'],
   },
   {
     id: 'shiv-jayanti',
@@ -754,6 +799,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'A joyful themed week packed with colour days, playful games, music, crafts, and cheerful surprises for every classroom.',
     learningOutcome: 'Creativity, friendship & joyful learning',
     accent: 'blue',
+    photos: ['/media/events/navratri-bhondla-4.jpeg', '/media/events/makar-sankrant-2.jpeg'],
   },
   {
     id: 'puppet-show',
@@ -765,6 +811,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Interactive storytelling with colourful puppets that spark listening skills, laughter, imagination, and moral values.',
     learningOutcome: 'Listening, imagination & language delight',
     accent: 'green',
+    photos: ['/media/events/ganpati-3.jpeg', '/media/events/janmashtami-2.jpeg'],
   },
 
   // MARCH
@@ -778,6 +825,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Welcoming spring with joyful stories, safe flower-petal celebrations, and festive songs together.',
     learningOutcome: 'Seasonal awareness & joyful togetherness',
     accent: 'sky',
+    photos: ['/media/events/navratri-bhondla-1.jpeg', '/media/events/rakhi-4.jpeg'],
   },
   {
     id: 'rangpanchami',
@@ -789,6 +837,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Safe, child-friendly colour play and vibrant spring activities filled with laughter and friendship.',
     learningOutcome: 'Colour recognition & safe group play',
     accent: 'yellow',
+    photos: ['/media/events/navratri-bhondla-2.jpeg', '/media/events/makar-sankrant-3.jpeg'],
   },
   {
     id: 'gudhi-padwa',
@@ -800,6 +849,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Welcoming the Marathi New Year with miniature decorative Gudhis, mango-leaf crafts, and traditional festive attire.',
     learningOutcome: 'New beginnings & Marathi traditions',
     accent: 'green',
+    photos: ['/media/events/gudhi-padwa-1.jpeg', '/media/events/gudhi-padwa-2.jpeg'],
   },
 ];
 
@@ -876,6 +926,30 @@ export const TEAM_MEMBERS: TeamMemberPlaceholder[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: 'gal-school-1',
+    title: 'Our Little Stars Family',
+    category: 'School & Team',
+    caption: 'Joyful students gathered together in front of our Little Stars sun-and-stars backdrop.',
+    image: '/media/school/students-group-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-school-2',
+    title: 'Smiling Preschoolers Together',
+    category: 'School & Team',
+    caption: 'A cheerful group moment celebrating friendship and confidence at Little Stars.',
+    image: '/media/school/students-group-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-team-1',
+    title: 'Our 4 Teachers & 2 Loving Helpers',
+    category: 'School & Team',
+    caption: 'Our dedicated, caring team of educators and helpers who nurture every child personally.',
+    image: '/media/school/team-group.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
     id: 'gal-first-day-1',
     title: 'My First Day at Little Stars',
     category: 'First Day & Yoga Day',
@@ -905,6 +979,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'First Day & Yoga Day',
     caption: 'Calm relaxation in a cheerful star circle after yoga exercises (June).',
     image: '/media/events/yoga-day-3.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-yoga-4',
+    title: 'Yoga Day — Mindful Circle Shavasana',
+    category: 'First Day & Yoga Day',
+    caption: 'Children resting peacefully in a star formation during Yoga Day (June).',
+    image: '/media/events/yoga-day-4.jpeg',
     isPlaceholderPhoto: false,
   },
   {
@@ -956,6 +1038,30 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     isPlaceholderPhoto: false,
   },
   {
+    id: 'gal-guru-1',
+    title: 'Gurupournima — Sacred Celebration Setup',
+    category: 'Gurupournima & Teachers Day',
+    caption: 'Marigold garlands, Saraswati puja, and handmade Gurupournima tribute at school (August).',
+    image: '/media/events/gurupournima-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-guru-2',
+    title: 'Morning Prayers & Gratitude',
+    category: 'Gurupournima & Teachers Day',
+    caption: 'Our youngest little stars praying together with folded hands during celebration (August).',
+    image: '/media/events/gurupournima-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-teachers-1',
+    title: 'Teachers Day — Little Teachers on Stage',
+    category: 'Gurupournima & Teachers Day',
+    caption: 'Children dressed up proudly to celebrate Teachers Day in front of the classroom board (September).',
+    image: '/media/events/teachers-day-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
     id: 'gal-rakhi-1',
     title: 'Rakhi Celebration in Class',
     category: 'Rakhi',
@@ -969,6 +1075,114 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Rakhi',
     caption: 'Festive aarti thali, colourful rakhis, and sweet treats arranged for children (September).',
     image: '/media/events/rakhi-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-rakhi-3',
+    title: 'Raksha Bandhan — Classroom Moments',
+    category: 'Rakhi',
+    caption: 'Children in festive attire tying rakhis warmly with classmates (September).',
+    image: '/media/events/rakhi-3.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
+  },
+  {
+    id: 'gal-rakhi-4',
+    title: 'Handmade Pom-Pom Rakhis & Aarti Thali',
+    category: 'Rakhi',
+    caption: 'Colourful handcrafted rakhis arranged beside a fresh mogra-flower aarti thali (September).',
+    image: '/media/events/rakhi-4.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-janmashtami-1',
+    title: 'Janmashtami — Little Krishnas & Radhas',
+    category: 'Janmashtami',
+    caption: 'Children dressed as Radha and Krishna celebrating Janmashtami together (September).',
+    image: '/media/events/janmashtami-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-janmashtami-2',
+    title: 'Janmashtami — Dahi Handi Craft Board',
+    category: 'Janmashtami',
+    caption: 'Handmade peacock-feather Dahi Handi and flute display created at school (September).',
+    image: '/media/events/janmashtami-2.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
+  },
+  {
+    id: 'gal-ganpati-3',
+    title: 'Eco-Friendly Clay Ganpati Workshop',
+    category: 'Ganpati',
+    caption: 'Teachers guiding children as they shape eco-friendly clay Ganesh idols (September).',
+    image: '/media/events/ganpati-3.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-ganpati-1',
+    title: 'Decorated Clay Bappa with Flowers',
+    category: 'Ganpati',
+    caption: 'Eco-friendly clay Ganesh idol adorned with roses, durva grass, and fresh flowers (September).',
+    image: '/media/events/ganpati-1.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
+  },
+  {
+    id: 'gal-ganpati-2',
+    title: 'Classroom Clay Ganpati & Modaks',
+    category: 'Ganpati',
+    caption: 'Handcrafted clay Bappa and little clay modaks made right inside our classroom (September).',
+    image: '/media/events/ganpati-2.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
+  },
+  {
+    id: 'gal-bhondla-3',
+    title: 'Bhondla Circle Dance with Teachers',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Children and teachers holding hands and singing traditional Marathi Bhondla songs (October).',
+    image: '/media/events/navratri-bhondla-3.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-bhondla-4',
+    title: 'Bhondla — Joyful Classroom Circle',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Every little star dancing hand-in-hand during our vibrant Navratri Bhondla celebration (October).',
+    image: '/media/events/navratri-bhondla-4.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-bhondla-1',
+    title: 'Navratri — Girls in Festive Traditional Wear',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Little girls dressed in colourful traditional attire in our decorated classroom (October).',
+    image: '/media/events/navratri-bhondla-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-bhondla-2',
+    title: 'Navratri — Boys in Ethnic Kurta Attire',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Boys dressed in festive kurtas and ethnic wear for Navratri & Bhondla (October).',
+    image: '/media/events/navratri-bhondla-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-bhondla-5',
+    title: 'Navratri — Nine Forms Craft Display',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Creative Navadurga learning display crafted for our cultural celebration (October).',
+    image: '/media/events/navratri-bhondla-5.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-dasra-1',
+    title: 'Dasra — Saraswati Puja & Vidyarambh',
+    category: 'Navratri, Bhondla & Dasra',
+    caption: 'Traditional Saraswati Puja with books, slate drawings, and marigold garlands (October).',
+    image: '/media/events/dasra-1.jpeg',
     isPlaceholderPhoto: false,
   },
   {
@@ -988,6 +1202,30 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     isPlaceholderPhoto: false,
   },
   {
+    id: 'gal-makar-2',
+    title: 'Makar Sankrant — Little Stars in Black Attire',
+    category: 'Makar Sankrant',
+    caption: 'Toddlers dressed in traditional black outfits celebrating Makar Sankranti with kite crafts (January).',
+    image: '/media/events/makar-sankrant-2.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-makar-1',
+    title: 'Makar Sankrant — Kite Craft Celebration',
+    category: 'Makar Sankrant',
+    caption: 'Students posing behind our handmade "Shubh Makar Sankranti" kite board (January).',
+    image: '/media/events/makar-sankrant-1.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-makar-3',
+    title: 'Makar Sankrant — Festive Group Smiles',
+    category: 'Makar Sankrant',
+    caption: 'Sharing "Tilgul ghya, god god bola" greetings with friends at school (January).',
+    image: '/media/events/makar-sankrant-3.jpeg',
+    isPlaceholderPhoto: false,
+  },
+  {
     id: 'gal-shiv-1',
     title: 'Shiv Jayanti — Traditional Attire',
     category: 'Shiv Jayanti',
@@ -1002,6 +1240,24 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Children in white & saffron holding flags in honour of Shiv Jayanti (February).',
     image: '/media/events/shiv-jayanti-2.jpeg',
     isPlaceholderPhoto: false,
+  },
+  {
+    id: 'gal-gudhi-1',
+    title: 'Gudhi Padwa — Traditional Gudhi Setup',
+    category: 'Gudhi Padwa',
+    caption: 'Marathi New Year celebration with neem leaves, marigold garlands, and traditional Gudhi (March).',
+    image: '/media/events/gudhi-padwa-1.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
+  },
+  {
+    id: 'gal-gudhi-2',
+    title: 'Gudhi Padwa — Handmade Craft Gudhi',
+    category: 'Gudhi Padwa',
+    caption: 'Sparkling handmade miniature Gudhi crafted for little learners (March).',
+    image: '/media/events/gudhi-padwa-2.jpeg',
+    isPlaceholderPhoto: false,
+    fit: 'contain',
   },
 ];
 

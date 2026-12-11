@@ -25,12 +25,12 @@ export const LearningPage: React.FC = () => {
 
       {/* Visual Highlight Scenes */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-center">
-          <div className="rounded-[2.5rem] bg-sky-50 border-2 border-sky-100 p-4 shadow-sm">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-7 items-stretch">
+          <div className="rounded-[2.5rem] bg-sky-50 border-2 border-sky-100 p-4 shadow-sm flex flex-col">
             <img
-              src="/images/creative-activities.jpg"
-              alt="Children painting rainbows and solving puzzles at Little Stars"
-              className="w-full h-64 sm:h-72 object-cover rounded-[2rem]"
+              src="/media/events/ganpati-3.jpeg"
+              alt="Children sculpting eco-friendly clay with teachers at Little Stars"
+              className="w-full h-60 object-cover rounded-[2rem]"
             />
             <div className="p-4">
               <h3 className="font-display text-xl font-bold text-brand-navy">
@@ -43,11 +43,11 @@ export const LearningPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-[2.5rem] bg-amber-50 border-2 border-amber-100 p-4 shadow-sm">
+          <div className="rounded-[2.5rem] bg-amber-50 border-2 border-amber-100 p-4 shadow-sm flex flex-col">
             <img
-              src="/images/activity-centre.jpg"
-              alt="Toddlers enjoying sensory play, storytelling, and music"
-              className="w-full h-64 sm:h-72 object-cover rounded-[2rem]"
+              src="/media/events/navratri-bhondla-3.jpeg"
+              alt="Children and teachers enjoying rhythmic Bhondla circle movement and music"
+              className="w-full h-60 object-cover rounded-[2rem]"
             />
             <div className="p-4">
               <h3 className="font-display text-xl font-bold text-brand-navy">
@@ -56,6 +56,23 @@ export const LearningPage: React.FC = () => {
               <p className="text-sm text-slate-600 mt-1">
                 Music, action rhymes, group games, and caring teacher attention help children build
                 coordination, friendship, and confidence.
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-[2.5rem] bg-emerald-50 border-2 border-emerald-100 p-4 shadow-sm flex flex-col">
+            <img
+              src="/media/events/gurupournima-2.jpeg"
+              alt="Little Stars toddlers praying together with folded hands"
+              className="w-full h-60 object-cover rounded-[2rem]"
+            />
+            <div className="p-4">
+              <h3 className="font-display text-xl font-bold text-brand-navy">
+                Prayers, Values &amp; Cultural Roots
+              </h3>
+              <p className="text-sm text-slate-600 mt-1">
+                Morning prayers, gratitude, good manners, and Indian festival celebrations nurture
+                kind hearts and calm confidence.
               </p>
             </div>
           </div>

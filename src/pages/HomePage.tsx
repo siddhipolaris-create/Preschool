@@ -10,7 +10,6 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
-  Star,
   Users,
 } from 'lucide-react';
 import {
@@ -44,7 +43,17 @@ const PROGRAM_BADGE_STYLES: Record<string, string> = {
 
 export const HomePage: React.FC = () => {
   const featuredEvents = SCHOOL_EVENTS.slice(0, 8);
-  const featuredGallery = GALLERY_ITEMS.slice(0, 4);
+  const featuredIds = new Set([
+    'gal-school-1',
+    'gal-team-1',
+    'gal-first-day-1',
+    'gal-ganpati-3',
+    'gal-bhondla-3',
+    'gal-diwali-1',
+    'gal-makar-2',
+    'gal-shiv-1',
+  ]);
+  const featuredGallery = GALLERY_ITEMS.filter((item) => featuredIds.has(item.id));
 
   return (
     <div>
@@ -63,9 +72,12 @@ export const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-sm font-bold text-brand-yellow">
-                <Star className="w-4 h-4 fill-brand-yellow" />
-                <span>LITTLE STARS PRESCHOOL • {SCHOOL_INFO.tagline}</span>
+              <div className="inline-block max-w-md w-full rounded-2xl overflow-hidden border-2 border-white/30 shadow-lg bg-brand-navy">
+                <img
+                  src="/images/little-stars-banner.png"
+                  alt="Little Stars – Learn with fun"
+                  className="w-full h-auto block"
+                />
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
@@ -114,8 +126,8 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5 relative">
               <div className="relative bg-white/15 backdrop-blur-sm p-3 sm:p-4 rounded-[2.5rem] border-2 border-white/30 shadow-2xl">
                 <img
-                  src="/images/hero-learning.jpg"
-                  alt="Smiling teacher guiding young children with blocks and books at Little Stars Preschool"
+                  src="/media/school/students-group-1.jpeg"
+                  alt="Smiling Little Stars Preschool students gathered in front of our colourful school backdrop"
                   className="w-full h-64 sm:h-80 lg:h-[22rem] object-cover rounded-[2rem]"
                 />
 
@@ -212,9 +224,8 @@ export const HomePage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                     <span
-                      className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold border ${
-                        PROGRAM_BADGE_STYLES[program.accentColor]
-                      }`}
+                      className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold border ${PROGRAM_BADGE_STYLES[program.accentColor]
+                        }`}
                     >
                       Age: {program.ageGroup}
                     </span>
@@ -423,8 +434,8 @@ export const HomePage: React.FC = () => {
 
             <div className="rounded-[2rem] overflow-hidden border-2 border-amber-100 shadow-md">
               <img
-                src="/images/festival-celebration.jpg"
-                alt="Preschool children celebrating Indian festivals together"
+                src="/media/events/janmashtami-3.jpeg"
+                alt="Little Stars children dressed in traditional Krishna and Radha attire celebrating Janmashtami"
                 className="w-full h-64 object-cover"
               />
             </div>
@@ -465,7 +476,7 @@ export const HomePage: React.FC = () => {
               align="left"
               badge="School Moments"
               title="Inside Our Happy Classrooms"
-              subtitle="Preview our colourful activity corners, crafts, and celebrations. Real school photographs can be dropped in seamlessly."
+              subtitle="Moments of joy, creativity, and cultural celebrations captured across our Little Stars classrooms."
             />
             <div className="flex flex-wrap gap-3">
               <Link

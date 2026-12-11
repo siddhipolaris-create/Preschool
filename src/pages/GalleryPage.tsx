@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
-import { Camera, ExternalLink, PlayCircle, X } from 'lucide-react';
-import { GALLERY_ITEMS, SCHOOL_INFO, SCHOOL_VIDEOS, type GalleryItem } from '../data/schoolData';
+import React, { useEffect, useState } from 'react';
+import { Camera, ExternalLink, Play, PlayCircle, X } from 'lucide-react';
+import {
+  GALLERY_ITEMS,
+  SCHOOL_INFO,
+  SCHOOL_VIDEOS,
+  type GalleryItem,
+  type SchoolVideoItem,
+} from '../data/schoolData';
 import { AdmissionBanner } from '../components/AdmissionBanner';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
@@ -9,18 +15,38 @@ import { SectionHeader } from '../components/SectionHeader';
 
 const GALLERY_FILTERS: Array<'All' | GalleryItem['category']> = [
   'All',
+  'School & Team',
   'First Day & Yoga Day',
   'Ashadhi Ekadashi',
   'Nag Panchami',
   'Independence Day',
+  'Gurupournima & Teachers Day',
   'Rakhi',
+  'Janmashtami',
+  'Ganpati',
+  'Navratri, Bhondla & Dasra',
   'Diwali',
+  'Makar Sankrant',
   'Shiv Jayanti',
+  'Gudhi Padwa',
 ];
 
 export const GalleryPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'All' | GalleryItem['category']>('All');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<SchoolVideoItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedItem && !selectedVideo) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedItem(null);
+        setSelectedVideo(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedItem, selectedVideo]);
 
   const visibleItems =
     activeCategory === 'All'
@@ -31,7 +57,7 @@ export const GalleryPage: React.FC = () => {
     <div>
       <PageTitle
         title="Gallery"
-        description="Browse real photos and videos from Little Stars Preschool celebrations: First Day of School, Yoga Day, Ashadhi Ekadashi, Nag Panchami, Independence Day, Rakhi, Diwali, and Shiv Jayanti."
+        description="Browse real photos and videos from Little Stars Preschool: group moments, teachers, Yoga Day, Ashadhi Ekadashi, Gurupournima, Rakhi, Janmashtami, Teachers Day, Ganpati, Navratri Bhondla, Dasra, Diwali, Makar Sankrant, Shiv Jayanti, and Gudhi Padwa."
       />
 
       <PageHero
@@ -88,7 +114,11 @@ export const GalleryPage: React.FC = () => {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className={`w-full h-full group-hover:scale-105 transition-transform duration-300 ${
+                      item.fit === 'contain'
+                        ? 'object-contain bg-gradient-to-b from-sky-50 to-amber-50/50'
+                        : 'object-cover'
+                    }`}
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-xs">
                     {item.category}
@@ -117,22 +147,29 @@ export const GalleryPage: React.FC = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SCHOOL_VIDEOS.map((vid) => (
-              <div
+              <button
                 key={vid.id}
-                className="bg-white rounded-[2rem] border-2 border-sky-100 overflow-hidden shadow-sm card-playful flex flex-col"
+                type="button"
+                onClick={() => setSelectedVideo(vid)}
+                className="group text-left bg-white rounded-[2rem] border-2 border-sky-100 overflow-hidden shadow-sm hover:shadow-lg transition-all card-playful flex flex-col cursor-pointer"
               >
-                <div className="relative bg-slate-950">
-                  <video
-                    controls
-                    preload="metadata"
-                    poster={vid.poster}
-                    className="w-full h-60 object-cover"
-                  >
-                    <source src={vid.src} type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-xs pointer-events-none">
+                <div className="relative h-60 w-full overflow-hidden bg-slate-950">
+                  <img
+                    src={vid.poster}
+                    alt={vid.title}
+                    className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/15 transition-colors">
+                    <span className="w-14 h-14 rounded-full bg-white/95 text-brand-blue flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <Play className="w-6 h-6 fill-brand-blue ml-0.5" />
+                    </span>
+                  </div>
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-xs">
                     {vid.month}
+                  </span>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600/95 text-white text-xs font-bold shadow-xs">
+                    <PlayCircle className="w-3.5 h-3.5" />
+                    <span>Watch Video</span>
                   </span>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
@@ -141,11 +178,13 @@ export const GalleryPage: React.FC = () => {
                       <PlayCircle className="w-4 h-4" />
                       <span>School Celebration Video</span>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-brand-navy">{vid.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
+                      {vid.title}
+                    </h3>
                     <p className="text-sm text-slate-600 mt-1">{vid.desc}</p>
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
@@ -198,6 +237,53 @@ export const GalleryPage: React.FC = () => {
               </span>
               <h3 className="font-display text-2xl font-bold text-brand-navy">{selectedItem.title}</h3>
               <p className="text-slate-600 text-sm mt-1">{selectedItem.caption}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Video Lightbox Modal */}
+      {selectedVideo && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedVideo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedVideo.title}
+        >
+          <div
+            className="bg-white rounded-[2rem] max-w-3xl w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-slate-950">
+              <video
+                key={selectedVideo.src}
+                controls
+                autoPlay
+                playsInline
+                poster={selectedVideo.poster}
+                className="w-full max-h-[70vh] mx-auto"
+              >
+                <source src={selectedVideo.src} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <button
+                type="button"
+                onClick={() => setSelectedVideo(null)}
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shadow-md hover:bg-amber-200 cursor-pointer"
+                aria-label="Close video player"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6">
+              <span className="inline-block px-3 py-1 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-2">
+                {selectedVideo.month}
+              </span>
+              <h3 className="font-display text-2xl font-bold text-brand-navy">
+                {selectedVideo.title}
+              </h3>
+              <p className="text-slate-600 text-sm mt-1">{selectedVideo.desc}</p>
             </div>
           </div>
         </div>

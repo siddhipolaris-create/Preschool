@@ -1,5 +1,17 @@
-import React, { useState } from 'react';
-import { Calendar, Camera, PartyPopper, PlayCircle, Sparkles, Star, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  Calendar,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  PartyPopper,
+  Play,
+  PlayCircle,
+  Sparkles,
+  Star,
+  X,
+  ZoomIn,
+} from 'lucide-react';
 import { SCHOOL_EVENTS, type SchoolEvent } from '../data/schoolData';
 import { AdmissionBanner } from '../components/AdmissionBanner';
 import { PageHero } from '../components/PageHero';
@@ -40,6 +52,43 @@ const ACCENT_CARD: Record<SchoolEvent['accent'], { bg: string; badge: string; bo
 export const EventsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'All' | SchoolEvent['category']>('All');
   const [activeEvent, setActiveEvent] = useState<SchoolEvent | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ src: string; title: string } | null>(null);
+
+  const closeEventModal = () => {
+    setLightboxIndex(null);
+    setActiveVideo(null);
+    setActiveEvent(null);
+  };
+
+  useEffect(() => {
+    if (!activeEvent) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (activeVideo) {
+          setActiveVideo(null);
+        } else if (lightboxIndex !== null) {
+          setLightboxIndex(null);
+        } else {
+          closeEventModal();
+        }
+      } else if (lightboxIndex !== null && activeEvent.photos && activeEvent.photos.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setLightboxIndex((prev) =>
+            prev === null ? null : (prev + 1) % activeEvent.photos!.length
+          );
+        } else if (e.key === 'ArrowLeft') {
+          setLightboxIndex((prev) =>
+            prev === null
+              ? null
+              : (prev - 1 + activeEvent.photos!.length) % activeEvent.photos!.length
+          );
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeEvent, lightboxIndex, activeVideo]);
 
   const filteredEvents =
     selectedCategory === 'All'
@@ -50,7 +99,7 @@ export const EventsPage: React.FC = () => {
     <div>
       <PageTitle
         title="Events & Celebrations"
-        description="Explore Little Stars Preschool's Academic Year celebrations from June to March: First Day of School, Yoga Day, Ashadhi Ekadashi, Nag Panchami, Independence Day, Rakhi, Diwali, Shiv Jayanti, and more."
+        description="Explore Little Stars Preschool's Academic Year celebrations from June to March: First Day of School, Yoga Day, Ashadhi Ekadashi, Gurupournima, Rakhi, Janmashtami, Teachers Day, Ganpati, Navratri Bhondla, Dasra, Diwali, Makar Sankrant, Shiv Jayanti, and Gudhi Padwa."
       />
 
       <PageHero
@@ -167,7 +216,11 @@ export const EventsPage: React.FC = () => {
                         <img
                           src={event.photos[0]}
                           alt={`${event.title} at Little Stars Preschool`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className={`w-full h-full group-hover:scale-105 transition-transform duration-300 ${
+                            event.id === 'gudhi-padwa'
+                              ? 'object-contain bg-amber-50/70'
+                              : 'object-cover'
+                          }`}
                         />
                         <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-navy/85 text-white text-[11px] font-bold">
@@ -222,7 +275,7 @@ export const EventsPage: React.FC = () => {
       {activeEvent && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setActiveEvent(null)}
+          onClick={closeEventModal}
           role="dialog"
           aria-modal="true"
           aria-label={activeEvent.title}
@@ -248,7 +301,7 @@ export const EventsPage: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveEvent(null)}
+                onClick={closeEventModal}
                 className="w-10 h-10 rounded-full bg-sky-50 text-brand-navy flex items-center justify-center hover:bg-amber-200 shrink-0 cursor-pointer"
                 aria-label="Close event media"
               >
@@ -258,19 +311,37 @@ export const EventsPage: React.FC = () => {
 
             {activeEvent.photos && activeEvent.photos.length > 0 && (
               <div className="space-y-3">
-                <h4 className="font-display text-lg font-bold text-brand-navy">Celebration Photos</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-display text-lg font-bold text-brand-navy">
+                    Celebration Photos
+                  </h4>
+                  <span className="text-xs font-semibold text-brand-blue bg-sky-50 px-3 py-1 rounded-full border border-sky-100">
+                    Tap any photo to view full size
+                  </span>
+                </div>
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    activeEvent.photos.length > 1 ? 'sm:grid-cols-2' : ''
+                  }`}
+                >
                   {activeEvent.photos.map((photoSrc, idx) => (
-                    <div
+                    <button
                       key={photoSrc}
-                      className="rounded-2xl overflow-hidden border border-sky-100 bg-sky-50"
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      className="group relative w-full rounded-2xl overflow-hidden border-2 border-sky-100 hover:border-brand-blue bg-sky-50 cursor-pointer block transition-all shadow-xs hover:shadow-md"
+                      aria-label={`View ${activeEvent.title} photo ${idx + 1} larger`}
                     >
                       <img
                         src={photoSrc}
                         alt={`${activeEvent.title} photo ${idx + 1}`}
-                        className="w-full h-64 sm:h-72 object-cover"
+                        className="w-full h-64 sm:h-72 object-contain bg-sky-50 group-hover:scale-[1.02] transition-transform duration-300"
                       />
-                    </div>
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-navy/85 text-white text-[11px] font-bold shadow-sm opacity-90 group-hover:opacity-100">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>View Photo</span>
+                      </span>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -278,27 +349,176 @@ export const EventsPage: React.FC = () => {
 
             {activeEvent.videos && activeEvent.videos.length > 0 && (
               <div className="space-y-3">
-                <h4 className="font-display text-lg font-bold text-brand-navy">Celebration Video</h4>
-                <div className="grid grid-cols-1 gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-display text-lg font-bold text-brand-navy">
+                    Celebration Video
+                  </h4>
+                  <span className="text-xs font-semibold text-brand-blue bg-sky-50 px-3 py-1 rounded-full border border-sky-100">
+                    Tap video to play full screen
+                  </span>
+                </div>
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    activeEvent.videos.length > 1 ? 'sm:grid-cols-2' : ''
+                  }`}
+                >
                   {activeEvent.videos.map((vid) => (
-                    <div
+                    <button
                       key={vid.src}
-                      className="rounded-2xl overflow-hidden border border-sky-100 bg-slate-950"
+                      type="button"
+                      onClick={() => setActiveVideo(vid)}
+                      className="group relative w-full rounded-2xl overflow-hidden border-2 border-sky-100 hover:border-brand-blue bg-slate-950 cursor-pointer block transition-all shadow-xs hover:shadow-md"
+                      aria-label={`Play ${vid.title}`}
                     >
-                      <video
-                        controls
-                        preload="metadata"
-                        poster={activeEvent.photos?.[0]}
-                        className="w-full max-h-[60vh] mx-auto"
-                      >
-                        <source src={vid.src} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </div>
+                      {activeEvent.photos?.[0] ? (
+                        <img
+                          src={activeEvent.photos[0]}
+                          alt={vid.title}
+                          className="w-full h-64 sm:h-72 object-contain bg-slate-950 opacity-85 group-hover:opacity-95 group-hover:scale-[1.02] transition-all duration-300"
+                        />
+                      ) : (
+                        <video
+                          preload="metadata"
+                          muted
+                          className="w-full h-64 sm:h-72 object-contain bg-slate-950 opacity-85"
+                        >
+                          <source src={vid.src} type="video/mp4" />
+                        </video>
+                      )}
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/15 transition-colors">
+                        <span className="w-16 h-16 rounded-full bg-white/95 text-brand-blue flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                          <Play className="w-7 h-7 fill-brand-blue ml-0.5" />
+                        </span>
+                      </div>
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-600/95 text-white text-[11px] font-bold shadow-sm">
+                        <PlayCircle className="w-3.5 h-3.5" />
+                        <span>View Video</span>
+                      </span>
+                    </button>
                   ))}
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Full-size Photo Lightbox */}
+      {activeEvent && lightboxIndex !== null && activeEvent.photos?.[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeEvent.title} photo preview`}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-white rounded-[2rem] overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-slate-950 flex items-center justify-center">
+              <img
+                src={activeEvent.photos[lightboxIndex]}
+                alt={`${activeEvent.title} photo ${lightboxIndex + 1}`}
+                className="w-full max-h-[75vh] object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shadow-md hover:bg-amber-200 cursor-pointer"
+                aria-label="Close photo preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {activeEvent.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + activeEvent.photos!.length) %
+                          activeEvent.photos!.length
+                      )
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shadow-md hover:bg-amber-200 cursor-pointer"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex((lightboxIndex + 1) % activeEvent.photos!.length)
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shadow-md hover:bg-amber-200 cursor-pointer"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 bg-white">
+              <div>
+                <span className="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-1">
+                  {activeEvent.month} • {activeEvent.category}
+                </span>
+                <h3 className="font-display text-xl font-bold text-brand-navy">
+                  {activeEvent.title}
+                </h3>
+              </div>
+              {activeEvent.photos.length > 1 && (
+                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  Photo {lightboxIndex + 1} of {activeEvent.photos.length}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-size Video Lightbox */}
+      {activeEvent && activeVideo && (
+        <div
+          className="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-white rounded-[2rem] overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-slate-950 flex items-center justify-center">
+              <video
+                key={activeVideo.src}
+                controls
+                autoPlay
+                playsInline
+                poster={activeEvent.photos?.[0]}
+                className="w-full max-h-[75vh] mx-auto"
+              >
+                <source src={activeVideo.src} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shadow-md hover:bg-amber-200 cursor-pointer"
+                aria-label="Close video player"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 sm:p-5 bg-white">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-1">
+                {activeEvent.month} • {activeEvent.category}
+              </span>
+              <h3 className="font-display text-xl font-bold text-brand-navy">{activeVideo.title}</h3>
+            </div>
           </div>
         </div>
       )}
