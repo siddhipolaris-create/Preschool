@@ -1,6 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Compass, Heart, Phone, Sparkles, Target, Users } from 'lucide-react';
-import { SCHOOL_INFO, TEAM_MEMBERS } from '../data/schoolData';
+import { CheckCircle2, Compass, Heart, Sparkles, Target, Users } from 'lucide-react';
+import { SCHOOL_INFO } from '../data/schoolData';
 import { AdmissionBanner } from '../components/AdmissionBanner';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
@@ -62,7 +62,7 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-[2.5rem] bg-sky-50 p-4 border-2 border-sky-100 shadow-lg">
+            <div className="card-playful rounded-[2.5rem] bg-sky-50 p-4 border-2 border-sky-100 hover:border-sky-300 shadow-lg">
               <img
                 src="/media/events/navratri-bhondla-4.jpeg"
                 alt="Teachers and children holding hands in a joyful circle at Little Stars Preschool"
@@ -70,7 +70,7 @@ export const AboutPage: React.FC = () => {
               />
               <div className="mt-4 px-4 py-3 rounded-2xl bg-white border border-sky-100 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="font-bold text-brand-navy">Our Nurturing Approach</span>
-                <span className="text-brand-green font-bold">Age Groups: 1 Yr 9M – 6 Years</span>
+                <span className="text-brand-green font-bold">Age Groups: 2 – 6 Years</span>
               </div>
             </div>
           </div>
@@ -87,7 +87,7 @@ export const AboutPage: React.FC = () => {
           />
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-[2.5rem] p-8 sm:p-10 border-2 border-blue-100 shadow-sm space-y-4">
+            <div className="card-playful bg-white rounded-[2.5rem] p-8 sm:p-10 border-2 border-blue-100 hover:border-blue-300 shadow-sm space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
                 <Target className="w-7 h-7" />
               </div>
@@ -99,7 +99,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-white rounded-[2.5rem] p-8 sm:p-10 border-2 border-amber-200 shadow-sm space-y-4">
+            <div className="card-playful bg-white rounded-[2.5rem] p-8 sm:p-10 border-2 border-amber-200 hover:border-amber-400 shadow-sm space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-brand-yellow text-brand-navy flex items-center justify-center shadow-sm">
                 <Compass className="w-7 h-7" />
               </div>
@@ -156,19 +156,19 @@ export const AboutPage: React.FC = () => {
 
       {/* Teachers & Team */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-sky-50/60">
-        <div className="max-w-7xl mx-auto space-y-12">
+        <div className="max-w-7xl mx-auto space-y-10">
           <SectionHeader
             badge="Our Caring Team"
             title="4 Teachers & 2 Loving Helpers"
             subtitle="Our dedicated team forms the heart of Little Stars, nurturing every child with patience, warmth, and close personal attention."
           />
 
-          <div className="bg-white rounded-[2.5rem] border-2 border-sky-100 p-4 sm:p-6 shadow-md max-w-4xl mx-auto">
+          <div className="card-playful bg-white rounded-[2.5rem] border-2 border-sky-100 hover:border-sky-300 p-4 sm:p-6 shadow-md max-w-4xl mx-auto">
             <div className="rounded-[2rem] overflow-hidden bg-sky-50">
               <img
                 src="/media/school/team-group.jpeg"
                 alt="Little Stars Preschool team of 4 dedicated teachers and 2 caring helpers"
-                className="w-full h-64 sm:h-96 object-cover object-top"
+                className="w-full h-auto block"
               />
             </div>
             <div className="pt-4 px-2 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -181,48 +181,7 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.id}
-                className="bg-white rounded-[2rem] border-2 border-sky-100 p-6 shadow-sm flex flex-col justify-between space-y-4 card-playful"
-              >
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${member.color} text-white font-display font-bold text-xl flex items-center justify-center shadow-sm shrink-0`}
-                  >
-                    {member.initials}
-                  </div>
-                  <div>
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-brand-blue mb-1">
-                      {member.category}
-                    </span>
-                    <h3 className="font-display text-xl font-bold text-brand-navy">
-                      {member.title}
-                    </h3>
-                    <p className="text-xs font-semibold text-slate-500">{member.role}</p>
-                  </div>
-                </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">{member.bioPlaceholder}</p>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="text-slate-400 italic">{member.photoPlaceholderNote}</span>
-                  {member.contactPhone && (
-                    <a
-                      href={`tel:+91${member.contactPhone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1 font-bold text-brand-blue hover:underline"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      {member.contactPhone}
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="bg-white rounded-3xl border border-sky-200 p-5 flex items-center justify-center gap-3 text-sm text-slate-600 max-w-2xl mx-auto text-center">
+          <div className="card-playful bg-white rounded-3xl border border-sky-200 hover:border-sky-300 p-5 flex items-center justify-center gap-3 text-sm text-slate-600 max-w-2xl mx-auto text-center">
             <Users className="w-5 h-5 text-brand-blue shrink-0" />
             <span>{SCHOOL_INFO.staffSummary.description}</span>
           </div>

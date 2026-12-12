@@ -46,8 +46,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
             </p>
           </div>
 
-          <div className="hidden md:flex items-center justify-center bg-white/15 backdrop-blur-sm rounded-[2rem] p-5 border border-white/25 shrink-0">
-            <StarMascot className="w-24 h-24 animate-float-slow" />
+          <div className="hidden md:flex items-center justify-center bg-white/15 backdrop-blur-sm rounded-[2rem] p-3 border border-white/25 shrink-0 shadow-lg hover:scale-105 transition-transform">
+            <StarMascot className="w-24 h-24 rounded-2xl animate-float-slow" />
           </div>
         </div>
       </div>

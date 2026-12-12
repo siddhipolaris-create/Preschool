@@ -58,8 +58,8 @@ export const AdmissionBanner: React.FC<AdmissionBannerProps> = ({
             </div>
           </div>
 
-          <div className="hidden lg:flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/20">
-            <StarMascot className="w-28 h-28 animate-float-slow" />
+          <div className="hidden lg:flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-3xl p-4 border border-white/20 hover:scale-105 transition-transform">
+            <StarMascot className="w-28 h-28 rounded-2xl animate-float-slow" />
             <span className="mt-2 font-display font-bold text-brand-yellow text-sm">
               Learn with Fun!
             </span>

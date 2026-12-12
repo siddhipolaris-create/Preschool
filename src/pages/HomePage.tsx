@@ -25,6 +25,7 @@ import { AdmissionBanner } from '../components/AdmissionBanner';
 import { LearningIcon } from '../components/LearningIcon';
 import { PageTitle } from '../components/PageMeta';
 import {
+  InstagramIcon,
   PencilBuddy,
   RainbowCloudDecor,
   StarMascot,
@@ -68,18 +69,19 @@ export const HomePage: React.FC = () => {
         <div className="absolute top-10 left-8 w-24 h-24 rounded-full bg-white/10 blur-xs" aria-hidden="true" />
         <div className="absolute bottom-20 right-12 w-40 h-40 rounded-full bg-brand-yellow/15" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 relative z-10">
+          {/* Prominent Full-Width Hero School Banner */}
+          <div className="max-w-5xl mx-auto mb-8 sm:mb-10 rounded-3xl overflow-hidden border-2 border-white/40 shadow-2xl bg-brand-navy transition-transform duration-300 hover:scale-[1.01]">
+            <img
+              src="/images/little-stars-banner.png"
+              alt="Little Stars – Learn with fun"
+              className="w-full h-auto block"
+            />
+          </div>
+
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-block max-w-md w-full rounded-2xl overflow-hidden border-2 border-white/30 shadow-lg bg-brand-navy">
-                <img
-                  src="/images/little-stars-banner.png"
-                  alt="Little Stars – Learn with fun"
-                  className="w-full h-auto block"
-                />
-              </div>
-
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
                 {SCHOOL_INFO.heroHeadline}
               </h1>
@@ -124,7 +126,7 @@ export const HomePage: React.FC = () => {
 
             {/* Hero Visual Card */}
             <div className="lg:col-span-5 relative">
-              <div className="relative bg-white/15 backdrop-blur-sm p-3 sm:p-4 rounded-[2.5rem] border-2 border-white/30 shadow-2xl">
+              <div className="relative bg-white/15 backdrop-blur-sm p-3 sm:p-4 rounded-[2.5rem] border-2 border-white/30 shadow-2xl transition-transform duration-300 hover:-translate-y-1">
                 <img
                   src="/media/school/students-group-1.jpeg"
                   alt="Smiling Little Stars Preschool students gathered in front of our colourful school backdrop"
@@ -132,8 +134,8 @@ export const HomePage: React.FC = () => {
                 />
 
                 {/* Floating Star Mascot Badge */}
-                <div className="absolute -top-6 -left-4 sm:-left-6 bg-white rounded-3xl p-2.5 shadow-xl border-2 border-amber-200 flex items-center gap-2 animate-float-gentle">
-                  <StarMascot className="w-12 h-12" />
+                <div className="absolute -top-6 -left-4 sm:-left-6 bg-white rounded-3xl p-2 shadow-xl border-2 border-amber-200 flex items-center gap-2.5 animate-float-gentle">
+                  <StarMascot className="w-12 h-12 rounded-2xl" />
                   <div className="pr-2 hidden sm:block">
                     <div className="font-display font-bold text-brand-navy text-sm leading-tight">
                       Learn with Fun!
@@ -160,7 +162,7 @@ export const HomePage: React.FC = () => {
       {/* 2. INTRODUCTION & PHILOSOPHY BANNER */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="rounded-[2.5rem] bg-gradient-to-r from-sky-50 via-white to-amber-50 border-2 border-sky-100 p-7 sm:p-12 shadow-sm relative overflow-hidden">
+          <div className="card-playful rounded-[2.5rem] bg-gradient-to-r from-sky-50 via-white to-amber-50 border-2 border-sky-100 hover:border-sky-200 p-7 sm:p-12 shadow-sm relative overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold">
@@ -187,7 +189,7 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 flex flex-col items-center justify-center text-center bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+              <div className="lg:col-span-4 flex flex-col items-center justify-center text-center bg-white rounded-3xl p-6 border border-sky-100 shadow-sm card-playful">
                 <div className="flex items-center justify-center gap-3">
                   <PencilBuddy className="w-14 h-24 animate-float-slow" />
                   <RainbowCloudDecor className="w-36 h-24" />
@@ -432,7 +434,7 @@ export const HomePage: React.FC = () => {
               subtitle="From welcoming new students and classroom birthdays to Ganesh Chaturthi, Bhondla, Diwali, and Annual Day—celebrations build confidence, teamwork, and cultural pride."
             />
 
-            <div className="rounded-[2rem] overflow-hidden border-2 border-amber-100 shadow-md">
+            <div className="card-playful rounded-[2rem] overflow-hidden border-2 border-amber-100 hover:border-amber-300 shadow-md">
               <img
                 src="/media/events/janmashtami-3.jpeg"
                 alt="Little Stars children dressed in traditional Krishna and Radha attire celebrating Janmashtami"
@@ -454,7 +456,7 @@ export const HomePage: React.FC = () => {
             {featuredEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 hover:bg-sky-50 transition-colors"
+                className="card-playful p-4 rounded-2xl bg-sky-50/70 border border-sky-100 hover:bg-sky-50 hover:border-sky-300 transition-all"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="text-xs font-bold text-brand-blue">{ev.category}</span>
@@ -490,10 +492,19 @@ export const HomePage: React.FC = () => {
                 href={SCHOOL_INFO.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 text-white font-display font-bold text-sm hover:bg-red-700 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 text-white font-display font-bold text-sm hover:bg-red-700 transition-all hover:-translate-y-0.5"
               >
                 <YouTubeIcon className="w-4 h-4" />
                 <span>YouTube Channel</span>
+              </a>
+              <a
+                href={SCHOOL_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-display font-bold text-sm hover:brightness-110 transition-all hover:-translate-y-0.5"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>Instagram</span>
               </a>
             </div>
           </div>
@@ -531,7 +542,7 @@ export const HomePage: React.FC = () => {
           {SCHOOL_INFO.contacts.map((person) => (
             <div
               key={person.id}
-              className="rounded-3xl bg-sky-50 border-2 border-sky-100 p-6 flex flex-col justify-between gap-4"
+              className="card-playful rounded-3xl bg-sky-50 border-2 border-sky-100 hover:border-sky-300 p-6 flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-brand-blue">
@@ -566,7 +577,7 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
 
-          <div className="rounded-3xl bg-amber-50 border-2 border-amber-200 p-6 flex flex-col justify-between gap-4">
+          <div className="card-playful rounded-3xl bg-amber-50 border-2 border-amber-200 hover:border-amber-300 p-6 flex flex-col justify-between gap-4">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-amber-800">
                 School Location

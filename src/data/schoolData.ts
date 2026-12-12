@@ -132,6 +132,7 @@ export const SCHOOL_INFO = {
   boardNote: 'CBSE-aligned Early Foundation (Play-way & Holistic Learning)',
   youtubeUrl: 'https://www.youtube.com/@LittleStarsPre-PrimarySchool',
   youtubeHandle: '@LittleStarsPre-PrimarySchool',
+  instagramUrl: 'https://www.instagram.com/reel/DbYSXZ4siBi/?bqrl=MXN5MDVxdmRkZm12Ng%3D%3D',
   // Placeholder configuration — update once the school shares its official email & Maps pin
   enquiryEmail: 'admissions@littlestarspune.example.com',
   enquiryEmailConfigured: false,
@@ -264,10 +265,10 @@ export const PROGRAMS: ProgramItem[] = [
     name: 'Activity Centre',
     marathiName: 'मासिक उपक्रम केंद्र (Monthly Basis)',
     badge: 'Monthly Basis Program',
-    ageGroup: '1 Year 9 Months – 4 Years',
+    ageGroup: '2 – 4 Years',
     scheduleNote: 'Flexible monthly enrollment (Batch timings to be updated)',
     shortDesc:
-      'Monthly activity-based program for children aged 1 year 9 months to 4 years, with interactive and developmental experiences.',
+      'Monthly activity-based program for children aged 2 to 4 years, with interactive and developmental experiences.',
     fullDesc:
       'Ideal for little ones who are ready for guided social interaction, sensory play, creative crafts, music, movement, and joyful stimulation on a convenient monthly basis—before or alongside formal preschool.',
     highlights: [
@@ -497,6 +498,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       '/media/events/yoga-day-3.jpeg',
       '/media/events/yoga-day-4.jpeg',
     ],
+    videos: [{ src: '/media/events/yoga-day-video.mp4', title: 'Yoga Day Celebration Video' }],
   },
 
   // JULY
@@ -570,6 +572,9 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Gratitude, respect & good values',
     accent: 'yellow',
     photos: ['/media/events/gurupournima-1.jpeg', '/media/events/gurupournima-2.jpeg'],
+    videos: [
+      { src: '/media/events/gurupournima-video.mp4', title: 'Gurupournima Celebration Video' },
+    ],
   },
 
   // SEPTEMBER
@@ -601,6 +606,9 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Joyful storytelling & cultural rhythm',
     accent: 'sky',
     photos: ['/media/events/janmashtami-1.jpeg', '/media/events/janmashtami-2.jpeg'],
+    videos: [
+      { src: '/media/events/janmashtami-video.mp4', title: 'Janmashtami Celebration Video' },
+    ],
   },
   {
     id: 'teachers-day',
@@ -613,6 +621,9 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Appreciation, warmth & teacher-child bond',
     accent: 'yellow',
     photos: ['/media/events/teachers-day-1.jpeg'],
+    videos: [
+      { src: '/media/events/teachers-day-video.mp4', title: 'Teachers Day Celebration Video' },
+    ],
   },
   {
     id: 'ganpati',
@@ -675,6 +686,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Creativity, cultural pride & safe festival joy',
     accent: 'yellow',
     photos: ['/media/events/diwali-1.jpeg', '/media/events/diwali-2.jpeg'],
+    videos: [{ src: '/media/events/diwali-video.mp4', title: 'Diwali Celebration Video' }],
   },
 
   // DECEMBER
@@ -812,6 +824,21 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Listening, imagination & language delight',
     accent: 'green',
     photos: ['/media/events/ganpati-3.jpeg', '/media/events/janmashtami-2.jpeg'],
+  },
+  {
+    id: 'doll-marriage',
+    title: 'Doll Marriage (Bhatukli)',
+    month: 'February',
+    category: 'School Tradition',
+    seasonOrTiming: 'February',
+    description:
+      'Joyful traditional Bhatukli doll wedding activity where children dress up, sing mangalashtak, share sweets, and experience Marathi family traditions.',
+    learningOutcome: 'Social bonding, role play & cultural traditions',
+    accent: 'sky',
+    photos: ['/media/events/navratri-bhondla-3.jpeg', '/media/events/rakhi-3.jpeg'],
+    videos: [
+      { src: '/media/events/doll-marriage-video.mp4', title: 'Doll Marriage Celebration Video' },
+    ],
   },
 
   // MARCH
@@ -1271,6 +1298,14 @@ export const SCHOOL_VIDEOS: SchoolVideoItem[] = [
     poster: '/media/events/first-day-1.jpeg',
   },
   {
+    id: 'vid-yoga-day',
+    title: 'Yoga Day Celebration',
+    month: 'June',
+    desc: 'Little stars practising yoga postures, stretching, and mindful relaxation together.',
+    src: '/media/events/yoga-day-video.mp4',
+    poster: '/media/events/yoga-day-4.jpeg',
+  },
+  {
     id: 'vid-ashadhi',
     title: 'Ashadhi Ekadashi Palkhi Sohala',
     month: 'July',
@@ -1293,6 +1328,46 @@ export const SCHOOL_VIDEOS: SchoolVideoItem[] = [
     desc: 'Little stars performing "Nanha Munna Rahi Hoon" in tricolour outfits.',
     src: '/media/events/independence-day-video.mp4',
     poster: '/media/events/independence-day-1.jpeg',
+  },
+  {
+    id: 'vid-gurupournima',
+    title: 'Gurupournima Celebration',
+    month: 'August',
+    desc: 'Prayers, gratitude, and heartfelt moments honouring teachers and elders.',
+    src: '/media/events/gurupournima-video.mp4',
+    poster: '/media/events/gurupournima-1.jpeg',
+  },
+  {
+    id: 'vid-janmashtami',
+    title: 'Janmashtami Celebration',
+    month: 'September',
+    desc: 'Joyful Dahi Handi celebration with our little Krishnas and Radhas.',
+    src: '/media/events/janmashtami-video.mp4',
+    poster: '/media/events/janmashtami-1.jpeg',
+  },
+  {
+    id: 'vid-teachers-day',
+    title: 'Teachers Day Celebration',
+    month: 'September',
+    desc: 'Sweet celebrations honouring the warmth and care of Little Stars teachers.',
+    src: '/media/events/teachers-day-video.mp4',
+    poster: '/media/events/teachers-day-1.jpeg',
+  },
+  {
+    id: 'vid-diwali',
+    title: 'Diwali Celebration',
+    month: 'November',
+    desc: 'Diyas, rangoli, puja, and joyful festive celebration with our little stars.',
+    src: '/media/events/diwali-video.mp4',
+    poster: '/media/events/diwali-1.jpeg',
+  },
+  {
+    id: 'vid-doll-marriage',
+    title: 'Doll Marriage (Bhatukli) Celebration',
+    month: 'February',
+    desc: 'Charming traditional Bhatukli doll wedding celebration filled with songs and smiles.',
+    src: '/media/events/doll-marriage-video.mp4',
+    poster: '/media/events/navratri-bhondla-3.jpeg',
   },
   {
     id: 'vid-shiv-jayanti',

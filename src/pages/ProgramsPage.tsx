@@ -75,7 +75,7 @@ export const ProgramsPage: React.FC = () => {
               <article
                 key={prog.id}
                 id={prog.id}
-                className={`scroll-mt-28 bg-white rounded-[2.5rem] border-2 ${style.border} p-6 sm:p-10 shadow-sm`}
+                className={`card-playful scroll-mt-28 bg-white rounded-[2.5rem] border-2 ${style.border} p-6 sm:p-10 shadow-sm`}
               >
                 <div className="grid lg:grid-cols-12 gap-8 items-center">
                   <div className={`lg:col-span-5 ${!isEven ? 'lg:order-2' : ''}`}>

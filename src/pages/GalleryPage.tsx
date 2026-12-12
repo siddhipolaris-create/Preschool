@@ -10,7 +10,7 @@ import {
 import { AdmissionBanner } from '../components/AdmissionBanner';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
-import { YouTubeIcon } from '../components/PlayfulIllustrations';
+import { InstagramIcon, YouTubeIcon } from '../components/PlayfulIllustrations';
 import { SectionHeader } from '../components/SectionHeader';
 
 const GALLERY_FILTERS: Array<'All' | GalleryItem['category']> = [
@@ -188,7 +188,7 @@ export const GalleryPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={SCHOOL_INFO.youtubeUrl}
               target="_blank"
@@ -197,6 +197,16 @@ export const GalleryPage: React.FC = () => {
             >
               <YouTubeIcon className="w-5 h-5" />
               <span>Visit Little Stars YouTube Channel ({SCHOOL_INFO.youtubeHandle})</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <a
+              href={SCHOOL_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:brightness-110 text-white font-display font-bold text-base shadow-lg transition-transform hover:-translate-y-0.5"
+            >
+              <InstagramIcon className="w-5 h-5" />
+              <span>Follow Us on Instagram</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>

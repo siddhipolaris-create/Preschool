@@ -4,7 +4,7 @@ import { SCHOOL_INFO, buildWhatsAppLink } from '../data/schoolData';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
-import { YouTubeIcon } from '../components/PlayfulIllustrations';
+import { InstagramIcon, YouTubeIcon } from '../components/PlayfulIllustrations';
 
 export const ContactPage: React.FC = () => {
   return (
@@ -27,7 +27,7 @@ export const ContactPage: React.FC = () => {
           {/* Left Info Column */}
           <div className="lg:col-span-5 space-y-5">
             {/* Address */}
-            <div className="rounded-[2rem] bg-sky-50 border-2 border-sky-100 p-6 space-y-3">
+            <div className="card-playful rounded-[2rem] bg-sky-50 border-2 border-sky-100 hover:border-sky-300 p-6 space-y-3">
               <div className="h-44 rounded-2xl overflow-hidden border border-sky-100 bg-white">
                 <img
                   src="/media/events/navratri-bhondla-2.jpeg"
@@ -66,7 +66,7 @@ export const ContactPage: React.FC = () => {
             {SCHOOL_INFO.contacts.map((person) => (
               <div
                 key={person.id}
-                className="rounded-[2rem] bg-white border-2 border-sky-100 p-6 shadow-xs space-y-3"
+                className="card-playful rounded-[2rem] bg-white border-2 border-sky-100 hover:border-sky-300 p-6 shadow-xs space-y-3"
               >
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">
@@ -101,7 +101,7 @@ export const ContactPage: React.FC = () => {
             ))}
 
             {/* Timings Placeholder */}
-            <div className="rounded-[2rem] bg-amber-50 border-2 border-amber-200 p-6 space-y-2">
+            <div className="card-playful rounded-[2rem] bg-amber-50 border-2 border-amber-200 hover:border-amber-300 p-6 space-y-2">
               <div className="flex items-center gap-2.5 font-display font-bold text-brand-navy text-lg">
                 <Clock className="w-5 h-5 text-amber-600" />
                 <span>School Timings</span>
@@ -110,12 +110,12 @@ export const ContactPage: React.FC = () => {
               <p className="text-xs text-slate-500 italic">{SCHOOL_INFO.timings.status}</p>
             </div>
 
-            {/* YouTube */}
+            {/* YouTube & Instagram */}
             <a
               href={SCHOOL_INFO.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-[2rem] bg-red-50 hover:bg-red-100 border-2 border-red-200 p-5 transition-colors"
+              className="card-playful flex items-center justify-between gap-3 rounded-[2rem] bg-red-50 hover:bg-red-100 border-2 border-red-200 p-5 transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
@@ -127,6 +127,24 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
               <ExternalLink className="w-4 h-4 text-red-600 shrink-0" />
+            </a>
+
+            <a
+              href={SCHOOL_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-playful flex items-center justify-between gap-3 rounded-[2rem] bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-5 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-600 via-rose-500 to-amber-500 text-white flex items-center justify-center shrink-0">
+                  <InstagramIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="font-display font-bold text-brand-navy">Little Stars Instagram</div>
+                  <div className="text-xs text-slate-600">Watch reels &amp; classroom moments</div>
+                </div>
+              </div>
+              <ExternalLink className="w-4 h-4 text-pink-600 shrink-0" />
             </a>
           </div>
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, MessageCircle, Heart, Star } from 'lucide-react';
 import { PROGRAMS, SCHOOL_INFO, buildWhatsAppLink } from '../data/schoolData';
-import { StarMascot, WaveDivider, YouTubeIcon } from './PlayfulIllustrations';
+import { InstagramIcon, StarMascot, WaveDivider, YouTubeIcon } from './PlayfulIllustrations';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -18,8 +18,8 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-700/80 flex items-center justify-center border border-sky-300/30">
-                <StarMascot className="w-11 h-11" />
+              <div className="w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center shadow-md">
+                <StarMascot className="w-12 h-12" />
               </div>
               <div>
                 <h3 className="font-display text-2xl font-bold tracking-tight text-white">
@@ -131,15 +131,26 @@ export const Footer: React.FC = () => {
               ))}
             </div>
 
-            <a
-              href={SCHOOL_INFO.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-red-600/90 hover:bg-red-600 text-white font-bold text-sm transition-colors w-full justify-center"
-            >
-              <YouTubeIcon className="w-5 h-5" />
-              <span>Watch Us on YouTube</span>
-            </a>
+            <div className="grid grid-cols-1 gap-2.5">
+              <a
+                href={SCHOOL_INFO.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-red-600/90 hover:bg-red-600 text-white font-bold text-sm transition-all hover:-translate-y-0.5 w-full justify-center"
+              >
+                <YouTubeIcon className="w-5 h-5" />
+                <span>Watch Us on YouTube</span>
+              </a>
+              <a
+                href={SCHOOL_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:brightness-110 text-white font-bold text-sm transition-all hover:-translate-y-0.5 w-full justify-center"
+              >
+                <InstagramIcon className="w-5 h-5" />
+                <span>Follow Us on Instagram</span>
+              </a>
+            </div>
           </div>
         </div>
 

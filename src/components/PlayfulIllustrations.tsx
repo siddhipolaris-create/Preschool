@@ -1,48 +1,11 @@
 import React from 'react';
 
 export const StarMascot: React.FC<{ className?: string }> = ({ className = 'w-12 h-12' }) => (
-  <svg viewBox="0 0 120 110" fill="none" className={className} aria-hidden="true">
-    {/* Little sparkling stars */}
-    <path
-      d="M84 14L86.4 20.4L93 21.4L88 26L89.3 32.5L83.5 29.2L77.7 32.5L79 26L74 21.4L80.6 20.4L84 14Z"
-      fill="#FFD426"
-      className="animate-twinkle"
-    />
-    <path
-      d="M101 34L102.6 38.2L107 38.9L103.8 42L104.6 46.3L100.8 44.2L97 46.3L97.8 42L94.6 38.9L99 38.2L101 34Z"
-      fill="#9EE0FA"
-    />
-    {/* Crescent moon */}
-    <path
-      d="M99 54C92 54 86.5 59.5 86.5 66.5C86.5 73.5 92 79 99 79C102.5 79 105.6 77.6 107.8 75.3C102 75.8 96.5 71.2 96.5 64.5C96.5 59.4 99.6 55.2 104 53.5C102.4 53.2 100.7 54 99 54Z"
-      fill="#E0F5FE"
-      stroke="#7DD3FC"
-      strokeWidth="2"
-    />
-    {/* Main Smiling Star */}
-    <path
-      d="M48 12L57.5 34.2L81.4 36.8L63.4 52.8L68.4 76.4L48 64.1L27.6 76.4L32.6 52.8L14.6 36.8L38.5 34.2L48 12Z"
-      fill="#FFD426"
-      stroke="#F59E0B"
-      strokeWidth="3.5"
-      strokeLinejoin="round"
-    />
-    {/* Rosy cheeks */}
-    <ellipse cx="36" cy="49" rx="4" ry="2.4" fill="#FB923C" opacity="0.55" />
-    <ellipse cx="60" cy="49" rx="4" ry="2.4" fill="#FB923C" opacity="0.55" />
-    {/* Eyes */}
-    <circle cx="40.5" cy="43.5" r="3.2" fill="#0F172A" />
-    <circle cx="55.5" cy="43.5" r="3.2" fill="#0F172A" />
-    <circle cx="41.6" cy="42.4" r="1.1" fill="#FFFFFF" />
-    <circle cx="56.6" cy="42.4" r="1.1" fill="#FFFFFF" />
-    {/* Smile */}
-    <path
-      d="M42 52C44.5 55.5 51.5 55.5 54 52"
-      stroke="#0F172A"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-  </svg>
+  <img
+    src="/images/little-stars-logo.jpg"
+    alt="Little Stars Preschool Logo"
+    className={`object-cover rounded-2xl shadow-md ring-2 ring-amber-300/80 bg-sky-500 ${className}`}
+  />
 );
 
 export const PencilBuddy: React.FC<{ className?: string }> = ({ className = 'w-14 h-24' }) => (
@@ -93,6 +56,14 @@ export const RainbowCloudDecor: React.FC<{ className?: string }> = ({ className 
 export const YouTubeIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.25 3.6-6.25 3.6Z" />
+  </svg>
+);
+
+export const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 

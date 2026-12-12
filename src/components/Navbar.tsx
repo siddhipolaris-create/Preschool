@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { MapPin, Menu, Phone, X, Sparkles } from 'lucide-react';
 import { SCHOOL_INFO, buildWhatsAppLink } from '../data/schoolData';
-import { StarMascot, YouTubeIcon } from './PlayfulIllustrations';
+import { InstagramIcon, StarMascot, YouTubeIcon } from './PlayfulIllustrations';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -49,6 +49,16 @@ export const Navbar: React.FC = () => {
               <YouTubeIcon className="w-4 h-4 text-red-400" />
               <span>YouTube</span>
             </a>
+            <a
+              href={SCHOOL_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 text-sky-100 hover:text-brand-yellow transition-colors"
+              aria-label="Little Stars Instagram"
+            >
+              <InstagramIcon className="w-4 h-4 text-pink-300" />
+              <span>Instagram</span>
+            </a>
           </div>
         </div>
       </div>
@@ -61,8 +71,8 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 group shrink-0"
           >
-            <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 shadow-md shadow-sky-200 group-hover:scale-105 transition-transform">
-              <StarMascot className="w-11 h-11" />
+            <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl overflow-hidden shadow-md shadow-sky-200 group-hover:scale-105 transition-transform">
+              <StarMascot className="w-12 h-12" />
             </div>
             <div>
               <div className="font-display font-bold text-xl sm:text-2xl tracking-tight text-brand-navy leading-none">

@@ -26,7 +26,7 @@ export const LearningPage: React.FC = () => {
       {/* Visual Highlight Scenes */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-7 items-stretch">
-          <div className="rounded-[2.5rem] bg-sky-50 border-2 border-sky-100 p-4 shadow-sm flex flex-col">
+          <div className="card-playful rounded-[2.5rem] bg-sky-50 border-2 border-sky-100 hover:border-sky-300 p-4 shadow-sm flex flex-col">
             <img
               src="/media/events/ganpati-3.jpeg"
               alt="Children sculpting eco-friendly clay with teachers at Little Stars"
@@ -43,7 +43,7 @@ export const LearningPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-[2.5rem] bg-amber-50 border-2 border-amber-100 p-4 shadow-sm flex flex-col">
+          <div className="card-playful rounded-[2.5rem] bg-amber-50 border-2 border-amber-100 hover:border-amber-300 p-4 shadow-sm flex flex-col">
             <img
               src="/media/events/navratri-bhondla-3.jpeg"
               alt="Children and teachers enjoying rhythmic Bhondla circle movement and music"
@@ -60,7 +60,7 @@ export const LearningPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-[2.5rem] bg-emerald-50 border-2 border-emerald-100 p-4 shadow-sm flex flex-col">
+          <div className="card-playful rounded-[2.5rem] bg-emerald-50 border-2 border-emerald-100 hover:border-emerald-300 p-4 shadow-sm flex flex-col">
             <img
               src="/media/events/gurupournima-2.jpeg"
               alt="Little Stars toddlers praying together with folded hands"
@@ -149,7 +149,7 @@ export const LearningPage: React.FC = () => {
               return (
                 <div
                   key={pillar.id}
-                  className={`rounded-3xl border p-5 ${style.card} ${style.border}`}
+                  className={`card-playful rounded-3xl border p-5 ${style.card} ${style.border}`}
                 >
                   <div className="flex items-center gap-2.5 mb-2">
                     <Sparkles className="w-4 h-4 text-brand-blue" />

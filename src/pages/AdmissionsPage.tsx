@@ -25,7 +25,7 @@ export const AdmissionsPage: React.FC = () => {
     <div>
       <PageTitle
         title="Admissions"
-        description="Enquire for admissions at Little Stars Preschool, Kasba Peth, Pune. Programs for Play Group, Mini KG, Junior KG, Senior KG (2–6 years) and Activity Centre (1 year 9 months – 4 years)."
+        description="Enquire for admissions at Little Stars Preschool, Kasba Peth, Pune. Programs for Play Group, Mini KG, Junior KG, Senior KG (2–6 years) and Activity Centre (2–4 years)."
       />
 
       <PageHero
@@ -75,7 +75,7 @@ export const AdmissionsPage: React.FC = () => {
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-sky-50/70 bg-star-pattern">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
           {/* Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-[2.5rem] border-2 border-sky-100 p-6 sm:p-10 shadow-sm space-y-6">
+          <div className="lg:col-span-7 bg-white rounded-[2.5rem] border-2 border-sky-100 hover:border-sky-200 transition-colors p-6 sm:p-10 shadow-sm space-y-6">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
@@ -94,7 +94,7 @@ export const AdmissionsPage: React.FC = () => {
 
           {/* Direct Call & WhatsApp Sidebar */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-gradient-to-br from-brand-navy to-brand-blue text-white rounded-[2.5rem] p-7 shadow-md space-y-5">
+            <div className="card-playful bg-gradient-to-br from-brand-navy to-brand-blue text-white rounded-[2.5rem] p-7 shadow-md space-y-5">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navy flex items-center justify-center shrink-0">
                   <GraduationCap className="w-6 h-6" />
@@ -144,7 +144,7 @@ export const AdmissionsPage: React.FC = () => {
             </div>
 
             {/* Fees & Timings Placeholder Note */}
-            <div className="bg-amber-50 rounded-[2rem] border-2 border-amber-200 p-6 space-y-3">
+            <div className="card-playful bg-amber-50 rounded-[2rem] border-2 border-amber-200 hover:border-amber-300 p-6 space-y-3">
               <div className="flex items-center gap-2 font-display font-bold text-brand-navy text-lg">
                 <Info className="w-5 h-5 text-amber-600" />
                 <span>School Timings &amp; Fees</span>
@@ -183,7 +183,7 @@ export const AdmissionsPage: React.FC = () => {
               {ADMISSION_PLACEHOLDERS.processSteps.map((step) => (
                 <div
                   key={step.step}
-                  className="rounded-3xl bg-sky-50/70 border border-sky-100 p-5 space-y-2"
+                  className="card-playful rounded-3xl bg-sky-50/70 border border-sky-100 hover:border-sky-300 p-5 space-y-2"
                 >
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-blue text-white font-display font-bold text-sm">
                     {step.step}
@@ -199,7 +199,7 @@ export const AdmissionsPage: React.FC = () => {
 
           {/* Documents & Facilities Placeholders */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-[2rem] bg-emerald-50/70 border-2 border-emerald-200 p-6 sm:p-7 space-y-4">
+            <div className="card-playful rounded-[2rem] bg-emerald-50/70 border-2 border-emerald-200 hover:border-emerald-300 p-6 sm:p-7 space-y-4">
               <div className="flex items-center gap-2.5">
                 <FileText className="w-6 h-6 text-brand-green" />
                 <h3 className="font-display text-2xl font-bold text-brand-navy">
@@ -219,7 +219,7 @@ export const AdmissionsPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="rounded-[2rem] bg-sky-50 border-2 border-sky-200 p-6 sm:p-7 space-y-4">
+            <div className="card-playful rounded-[2rem] bg-sky-50 border-2 border-sky-200 hover:border-sky-300 p-6 sm:p-7 space-y-4">
               <div className="h-44 rounded-2xl overflow-hidden border border-sky-100 bg-white">
                 <img
                   src="/media/events/navratri-bhondla-1.jpeg"
