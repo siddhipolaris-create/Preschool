@@ -266,17 +266,27 @@ export const GalleryPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative bg-slate-950">
-              <video
-                key={selectedVideo.src}
-                controls
-                autoPlay
-                playsInline
-                poster={selectedVideo.poster}
-                className="w-full max-h-[70vh] mx-auto"
-              >
-                <source src={selectedVideo.src} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              {selectedVideo.youtubeEmbedUrl ? (
+                <iframe
+                  src={selectedVideo.youtubeEmbedUrl}
+                  title={selectedVideo.title}
+                  className="w-full aspect-video max-h-[70vh] border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  key={selectedVideo.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  poster={selectedVideo.poster}
+                  className="w-full max-h-[70vh] mx-auto"
+                >
+                  <source src={selectedVideo.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              )}
               <button
                 type="button"
                 onClick={() => setSelectedVideo(null)}
@@ -286,14 +296,27 @@ export const GalleryPage: React.FC = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6">
-              <span className="inline-block px-3 py-1 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-2">
-                {selectedVideo.month}
-              </span>
-              <h3 className="font-display text-2xl font-bold text-brand-navy">
-                {selectedVideo.title}
-              </h3>
-              <p className="text-slate-600 text-sm mt-1">{selectedVideo.desc}</p>
+            <div className="p-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-2">
+                  {selectedVideo.month}
+                </span>
+                <h3 className="font-display text-2xl font-bold text-brand-navy">
+                  {selectedVideo.title}
+                </h3>
+                <p className="text-slate-600 text-sm mt-1">{selectedVideo.desc}</p>
+              </div>
+              {selectedVideo.externalUrl && (
+                <a
+                  href={selectedVideo.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+                >
+                  <span>Watch on YouTube</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>

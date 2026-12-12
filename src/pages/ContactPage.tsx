@@ -100,14 +100,14 @@ export const ContactPage: React.FC = () => {
               </div>
             ))}
 
-            {/* Timings Placeholder */}
+            {/* School Timings */}
             <div className="card-playful rounded-[2rem] bg-amber-50 border-2 border-amber-200 hover:border-amber-300 p-6 space-y-2">
               <div className="flex items-center gap-2.5 font-display font-bold text-brand-navy text-lg">
                 <Clock className="w-5 h-5 text-amber-600" />
                 <span>School Timings</span>
               </div>
+              <p className="text-sm font-bold text-brand-navy">{SCHOOL_INFO.timings.status}</p>
               <p className="text-sm text-slate-700">{SCHOOL_INFO.timings.officeHours}</p>
-              <p className="text-xs text-slate-500 italic">{SCHOOL_INFO.timings.status}</p>
             </div>
 
             {/* YouTube & Instagram */}

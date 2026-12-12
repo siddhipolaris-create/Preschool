@@ -62,7 +62,7 @@ export interface SchoolEvent {
   learningOutcome: string;
   accent: 'yellow' | 'blue' | 'green' | 'sky';
   photos?: string[];
-  videos?: { src: string; title: string }[];
+  videos?: { src: string; title: string; youtubeEmbedUrl?: string; externalUrl?: string }[];
 }
 
 export interface TeamMemberPlaceholder {
@@ -109,6 +109,8 @@ export interface SchoolVideoItem {
   desc: string;
   src: string;
   poster: string;
+  youtubeEmbedUrl?: string;
+  externalUrl?: string;
 }
 
 /**
@@ -132,7 +134,7 @@ export const SCHOOL_INFO = {
   boardNote: 'CBSE-aligned Early Foundation (Play-way & Holistic Learning)',
   youtubeUrl: 'https://www.youtube.com/@LittleStarsPre-PrimarySchool',
   youtubeHandle: '@LittleStarsPre-PrimarySchool',
-  instagramUrl: 'https://www.instagram.com/reel/DbYSXZ4siBi/?bqrl=MXN5MDVxdmRkZm12Ng%3D%3D',
+  instagramUrl: 'https://www.instagram.com/littlestars1984?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==',
   // Placeholder configuration — update once the school shares its official email & Maps pin
   enquiryEmail: 'admissions@littlestarspune.example.com',
   enquiryEmailConfigured: false,
@@ -141,10 +143,10 @@ export const SCHOOL_INFO = {
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=Kasba%20Peth%20Gundacha%20Ganpati%20Pune%20411011&t=&z=16&ie=UTF8&iwloc=&output=embed',
   timings: {
-    status: 'Placeholder — exact batch timings to be updated by the school',
-    preschoolBatches: 'Morning & Pre-noon batches (Exact timings will be shared during enquiry / updated soon)',
-    activityCentre: 'Monthly flexible activity slots (Timings to be updated soon)',
-    officeHours: 'Monday to Saturday — Please call before visiting so a teacher can welcome you personally',
+    status: 'School Hours: 9:00 AM – 12:00 PM (Monday to Friday)',
+    preschoolBatches: '9:00 AM – 12:00 PM (Monday to Friday)',
+    activityCentre: '9:00 AM – 12:00 PM (Monday to Friday) — Monthly flexible slots',
+    officeHours: 'Monday to Friday, 9:00 AM – 12:00 PM — Please call before visiting so a teacher can welcome you personally',
   },
   staffSummary: {
     teachersCount: 4,
@@ -182,7 +184,7 @@ export const PROGRAMS: ProgramItem[] = [
     marathiName: 'शिशुगट',
     badge: 'First Steps of Joy',
     ageGroup: '2 – 3 Years',
-    scheduleNote: 'Gentle settling-in & playful mornings (Exact timings to be updated)',
+    scheduleNote: 'Gentle settling-in & playful mornings (9:00 AM – 12:00 PM, Mon–Fri)',
     shortDesc:
       'An introduction to learning through play, interaction, exploration, sensory experiences, and social development.',
     fullDesc:
@@ -203,7 +205,7 @@ export const PROGRAMS: ProgramItem[] = [
     marathiName: 'बालवाडी',
     badge: 'Curious Explorers',
     ageGroup: '3 – 4 Years',
-    scheduleNote: 'Structured play & early discovery (Exact timings to be updated)',
+    scheduleNote: 'Structured play & early discovery (9:00 AM – 12:00 PM, Mon–Fri)',
     shortDesc:
       'Early learning, language development, basic concepts, creativity, independence, and interactive activities.',
     fullDesc:
@@ -224,7 +226,7 @@ export const PROGRAMS: ProgramItem[] = [
     marathiName: 'छोटा गट',
     badge: 'Growing Foundations',
     ageGroup: '4 – 5 Years',
-    scheduleNote: 'Interactive academics & creative growth (Exact timings to be updated)',
+    scheduleNote: 'Interactive academics & creative growth (9:00 AM – 12:00 PM, Mon–Fri)',
     shortDesc:
       'Developing foundational literacy, numeracy, communication, creativity, and cognitive skills.',
     fullDesc:
@@ -245,7 +247,7 @@ export const PROGRAMS: ProgramItem[] = [
     marathiName: 'मोठा गट',
     badge: 'Ready to Shine',
     ageGroup: '5 – 6 Years',
-    scheduleNote: 'School-readiness & holistic confidence (Exact timings to be updated)',
+    scheduleNote: 'School-readiness & holistic confidence (9:00 AM – 12:00 PM, Mon–Fri)',
     shortDesc:
       'Strengthening academic foundations, confidence, independent thinking, school readiness, and overall development.',
     fullDesc:
@@ -266,7 +268,7 @@ export const PROGRAMS: ProgramItem[] = [
     marathiName: 'मासिक उपक्रम केंद्र (Monthly Basis)',
     badge: 'Monthly Basis Program',
     ageGroup: '2 – 4 Years',
-    scheduleNote: 'Flexible monthly enrollment (Batch timings to be updated)',
+    scheduleNote: 'Flexible monthly enrollment (9:00 AM – 12:00 PM, Mon–Fri)',
     shortDesc:
       'Monthly activity-based program for children aged 2 to 4 years, with interactive and developmental experiences.',
     fullDesc:
@@ -739,6 +741,14 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Stage confidence, teamwork & lasting memories',
     accent: 'yellow',
     photos: ['/media/school/students-group-2.jpeg', '/media/school/students-group-1.jpeg'],
+    videos: [
+      {
+        src: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
+        title: 'Annual Concert Celebration Video',
+        youtubeEmbedUrl: 'https://www.youtube.com/embed/uja1gLyi0MA?start=556&autoplay=1&rel=0',
+        externalUrl: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
+      },
+    ],
   },
   {
     id: 'makar-sankrant',
@@ -1360,6 +1370,16 @@ export const SCHOOL_VIDEOS: SchoolVideoItem[] = [
     desc: 'Diyas, rangoli, puja, and joyful festive celebration with our little stars.',
     src: '/media/events/diwali-video.mp4',
     poster: '/media/events/diwali-1.jpeg',
+  },
+  {
+    id: 'vid-annual-concert',
+    title: 'Annual Concert Celebration',
+    month: 'January',
+    desc: 'Watch our little stars sing, dance, and shine on stage during Annual Concert.',
+    src: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
+    poster: '/media/school/students-group-2.jpeg',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/uja1gLyi0MA?start=556&autoplay=1&rel=0',
+    externalUrl: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
   },
   {
     id: 'vid-doll-marriage',

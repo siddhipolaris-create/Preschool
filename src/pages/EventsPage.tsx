@@ -4,6 +4,7 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   PartyPopper,
   Play,
   PlayCircle,
@@ -53,7 +54,12 @@ export const EventsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'All' | SchoolEvent['category']>('All');
   const [activeEvent, setActiveEvent] = useState<SchoolEvent | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [activeVideo, setActiveVideo] = useState<{ src: string; title: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    src: string;
+    title: string;
+    youtubeEmbedUrl?: string;
+    externalUrl?: string;
+  } | null>(null);
 
   const closeEventModal = () => {
     setLightboxIndex(null);
@@ -493,17 +499,27 @@ export const EventsPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative bg-slate-950 flex items-center justify-center">
-              <video
-                key={activeVideo.src}
-                controls
-                autoPlay
-                playsInline
-                poster={activeEvent.photos?.[0]}
-                className="w-full max-h-[75vh] mx-auto"
-              >
-                <source src={activeVideo.src} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              {activeVideo.youtubeEmbedUrl ? (
+                <iframe
+                  src={activeVideo.youtubeEmbedUrl}
+                  title={activeVideo.title}
+                  className="w-full aspect-video max-h-[75vh] border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  key={activeVideo.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  poster={activeEvent.photos?.[0]}
+                  className="w-full max-h-[75vh] mx-auto"
+                >
+                  <source src={activeVideo.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              )}
               <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
@@ -513,11 +529,24 @@ export const EventsPage: React.FC = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-4 sm:p-5 bg-white">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-1">
-                {activeEvent.month} • {activeEvent.category}
-              </span>
-              <h3 className="font-display text-xl font-bold text-brand-navy">{activeVideo.title}</h3>
+            <div className="p-4 sm:p-5 bg-white flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-brand-blue text-xs font-bold mb-1">
+                  {activeEvent.month} • {activeEvent.category}
+                </span>
+                <h3 className="font-display text-xl font-bold text-brand-navy">{activeVideo.title}</h3>
+              </div>
+              {activeVideo.externalUrl && (
+                <a
+                  href={activeVideo.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+                >
+                  <span>Watch on YouTube</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>
