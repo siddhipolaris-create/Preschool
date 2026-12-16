@@ -800,12 +800,10 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Exciting guided outdoor observation visits where children explore nature, community helpers, and the world beyond the classroom.',
     learningOutcome: 'Curiosity, observation & real-world discovery',
     accent: 'sky',
-    
-photos: [
+    photos: [
     '/media/events/trip-1.jpeg',
     '/media/events/trip-2.jpeg'
-],
-
+   ],
   },
   {
     id: 'shiv-jayanti',
@@ -856,7 +854,28 @@ photos: [
       'Joyful traditional Bhatukli doll wedding activity where children dress up, sing mangalashtak, share sweets, and experience Marathi family traditions.',
     learningOutcome: 'Social bonding, role play & cultural traditions',
     accent: 'sky',
-    photos: ['/media/events/navratri-bhondla-3.jpeg', '/media/events/rakhi-3.jpeg'],
+    photos: [
+    '/media/events/doll-marriage1.jpeg',
+    '/media/events/doll-marriage-2.jpeg',
+    '/media/events/doll-marriage-3.jpeg',
+    '/media/events/doll-marriage-4.jpeg',
+    '/media/events/doll-marriage-5.jpeg',
+    '/media/events/doll-marriage-6.jpeg',
+    '/media/events/doll-marriage-7.jpeg',
+    '/media/events/doll-marriage-8.jpeg',
+    '/media/events/doll-marriage-9.jpeg',
+    '/media/events/doll-marriage-10.jpeg',
+    '/media/events/doll-marriage-11.jpeg',
+    '/media/events/doll-marriage-12.jpeg',
+    '/media/events/doll-marriage-13.jpeg',
+    '/media/events/doll-marriage-14.jpeg',
+    '/media/events/doll-marriage-15.jpeg',
+    '/media/events/doll-marriage-16.jpeg',
+    '/media/events/doll-marriage-17.jpeg',
+    '/media/events/doll-marriage-18.jpeg',
+    '/media/events/doll-marriage-19.jpeg',
+    '/media/events/doll-marriage-20.jpeg'
+    ],
     videos: [
       { src: '/media/events/doll-marriage-video.mp4', title: 'Doll Marriage Celebration Video' },
     ],
