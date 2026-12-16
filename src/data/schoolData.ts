@@ -726,7 +726,13 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Star and Christmas tree crafts, cheerful jingles, festive dress-up, and lessons on kindness and spreading cheer.',
     learningOutcome: 'Inclusion, generosity & festive fun',
     accent: 'sky',
-    photos: ['/media/school/students-group-1.jpeg', '/media/events/first-day-1.jpeg'],
+    photos: [
+    '/media/events/christmas-1.jpeg',
+    '/media/events/christmas-2.jpeg',
+    '/media/events/christmas-3.jpeg',
+    '/media/events/christmas-4.jpeg',
+    '/media/events/christmas-5.jpeg'
+],
   },
 
   // JANUARY
