@@ -800,7 +800,12 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Exciting guided outdoor observation visits where children explore nature, community helpers, and the world beyond the classroom.',
     learningOutcome: 'Curiosity, observation & real-world discovery',
     accent: 'sky',
-    photos: ['/media/school/students-group-1.jpeg', '/media/school/team-group.jpeg'],
+    
+photos: [
+    '/media/events/trip-1.jpeg',
+    '/media/events/trip-2.jpeg'
+],
+
   },
   {
     id: 'shiv-jayanti',
