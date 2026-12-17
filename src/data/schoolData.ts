@@ -701,7 +701,6 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     '/media/events/christmas-5.jpeg'
 ],
   },
-
   // JANUARY
   {
     id: 'makar-sankrant',
@@ -782,7 +781,12 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Interactive storytelling with colourful puppets that spark listening skills, laughter, imagination, and moral values.',
     learningOutcome: 'Listening, imagination & language delight',
     accent: 'green',
-    photos: ['/media/events/ganpati-3.jpeg', '/media/events/janmashtami-2.jpeg'],
+    photos: ['/media/events/puppet-1.jpeg',
+       '/media/events/puppet-2.jpeg',
+       '/media/events/puppet-3.jpeg',
+       '/media/events/puppet-4.jpeg',
+       '/media/events/puppet-5.jpeg',
+       '/media/events/puppet-6.jpeg'],
   },
   {
     id: 'doll-marriage',
