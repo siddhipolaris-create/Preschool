@@ -15,7 +15,6 @@ import {
   SCHOOL_INFO,
   buildWhatsAppLink,
 } from '../data/schoolData';
-import { EnquiryForm } from '../components/EnquiryForm';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
 import { SectionHeader } from '../components/SectionHeader';
@@ -73,27 +72,10 @@ export const AdmissionsPage: React.FC = () => {
 
       {/* Admission Form & Direct Teacher Contact */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-sky-50/70 bg-star-pattern">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
-          {/* Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-[2.5rem] border-2 border-sky-100 hover:border-sky-200 transition-colors p-6 sm:p-10 shadow-sm space-y-6">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                <span>Online Admission Enquiry Form</span>
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-navy">
-                Enquire for Admission
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Share your child’s details below and our teachers will connect with you warmly.
-              </p>
-            </div>
-
-            <EnquiryForm mode="admission" />
-          </div>
-
+        <div className="max-w-4xl mx-auto space-y-6">
+          
           {/* Direct Call & WhatsApp Sidebar */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-6">
             <div className="card-playful bg-gradient-to-br from-brand-navy to-brand-blue text-white rounded-[2.5rem] p-7 shadow-md space-y-5">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navy flex items-center justify-center shrink-0">
