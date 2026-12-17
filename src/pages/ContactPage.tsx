@@ -25,7 +25,7 @@ export const ContactPage: React.FC = () => {
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
           {/* Left Info Column */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-12 space-y-5">
             {/* Address */}
             <div className="card-playful rounded-[2rem] bg-sky-50 border-2 border-sky-100 hover:border-sky-300 p-6 space-y-3">
               <div className="h-44 rounded-2xl overflow-hidden border border-sky-100 bg-white">
@@ -148,19 +148,7 @@ export const ContactPage: React.FC = () => {
             </a>
           </div>
 
-          {/* Right Contact Form Column */}
-          <div className="lg:col-span-7 bg-sky-50/50 rounded-[2.5rem] border-2 border-sky-100 p-6 sm:p-10 space-y-6">
-            <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-navy">
-                Send Us a Message
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Have a question about our Preschool, Activity Centre, or visiting hours? Write to us
-                and continue on WhatsApp in one tap.
-              </p>
-            </div>
-            <EnquiryForm mode="contact" />
-          </div>
+          
         </div>
       </section>
 
