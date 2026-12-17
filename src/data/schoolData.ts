@@ -485,8 +485,8 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     videos: [{ src: '/media/events/first-day-video.mp4', title: 'First Day of School Welcome Video' }],
   },
   {
-    id: 'yoga-day',
-    title: 'Yoga Day',
+    id: 'yoga-day and sports-day',
+    title: 'Yoga Day & Sports Day',
     month: 'June',
     category: 'Creative & Annual',
     seasonOrTiming: 'June',
@@ -672,18 +672,6 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     learningOutcome: 'Stage confidence, imagination & speaking skills',
     accent: 'blue',
     photos: ['/media/events/fancydress-1.jpeg', '/media/events/fancydress-2.jpeg'],
-  },
-  {
-    id: 'sports-day',
-    title: 'Sports Day',
-    month: 'December',
-    category: 'Creative & Annual',
-    seasonOrTiming: 'December',
-    description:
-      'Cheerful races, obstacle fun, balancing games, and team cheering that celebrate participation and active movement.',
-    learningOutcome: 'Gross motor agility, sportsmanship & joy',
-    accent: 'green',
-    photos: ['/media/events/yoga-day-4.jpeg', '/media/events/navratri-bhondla-3.jpeg'],
   },
   {
     id: 'christmas',
