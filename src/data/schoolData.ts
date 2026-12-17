@@ -669,7 +669,7 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       'Children step onto the classroom stage dressed as favourite characters, helpers, animals, and leaders—speaking a few proud lines.',
     learningOutcome: 'Stage confidence, imagination & speaking skills',
     accent: 'blue',
-    photos: ['/media/events/teachers-day-1.jpeg', '/media/events/janmashtami-1.jpeg'],
+    photos: ['/media/events/fancydress-1.jpeg', '/media/events/fancydress-2.jpeg'],
   },
   {
     id: 'sports-day',
