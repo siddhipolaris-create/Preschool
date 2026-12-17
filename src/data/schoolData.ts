@@ -1402,16 +1402,6 @@ export const SCHOOL_VIDEOS: SchoolVideoItem[] = [
     poster: '/media/events/diwali-1.jpeg',
   },
   {
-    id: 'vid-annual-concert',
-    title: 'Annual Concert Celebration',
-    month: 'January',
-    desc: 'Watch our little stars sing, dance, and shine on stage during Annual Concert.',
-    src: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
-    poster: '/media/school/students-group-2.jpeg',
-    youtubeEmbedUrl: 'https://www.youtube.com/embed/uja1gLyi0MA?start=556&autoplay=1&rel=0',
-    externalUrl: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
-  },
-  {
     id: 'vid-doll-marriage',
     title: 'Doll Marriage (Bhatukli) Celebration',
     month: 'February',
