@@ -789,18 +789,6 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     ],
   },
   {
-    id: 'fun-week',
-    title: 'Fun Week',
-    month: 'February',
-    category: 'Creative & Annual',
-    seasonOrTiming: 'February',
-    description:
-      'A joyful themed week packed with colour days, playful games, music, crafts, and cheerful surprises for every classroom.',
-    learningOutcome: 'Creativity, friendship & joyful learning',
-    accent: 'blue',
-    photos: ['/media/events/navratri-bhondla-4.jpeg', '/media/events/makar-sankrant-2.jpeg'],
-  },
-  {
     id: 'puppet-show',
     title: 'Puppet Show',
     month: 'February',
