@@ -1,7 +1,6 @@
 import React from 'react';
 import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SCHOOL_INFO, buildWhatsAppLink } from '../data/schoolData';
-import { EnquiryForm } from '../components/EnquiryForm';
 import { PageHero } from '../components/PageHero';
 import { PageTitle } from '../components/PageMeta';
 import { InstagramIcon, YouTubeIcon } from '../components/PlayfulIllustrations';
