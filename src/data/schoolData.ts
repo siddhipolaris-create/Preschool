@@ -722,8 +722,8 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
   {
     id: 'independence day and republic-day',
     title: 'Independence Day & Republic Day',
-    month: 'August & January',
-    category: 'National Days',
+    month: 'August',
+    category: 'National Day',
     seasonOrTiming: 'August & January',
     description:
       'Tri-colour crafts, patriotic songs, flag respect, and age-appropriate stories nurturing early love and pride for India.',
