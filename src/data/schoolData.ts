@@ -620,6 +620,8 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       '/media/events/ganpati-3.jpeg',
       '/media/events/ganpati-1.jpeg',
       '/media/events/ganpati-2.jpeg',
+      '/media/events/ganpati-4.jpeg',
+      '/media/events/ganpati-5.jpeg'
     ],
   },
 
