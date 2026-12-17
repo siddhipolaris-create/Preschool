@@ -646,13 +646,13 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
 
   // OCTOBER
   {
-    id: 'navratri-kanyapujan-bhondla',
-    title: 'Navratri, Kanyapujan, Bhondla',
+    id: 'navratri-kanyapujan-bhondla-dasra',
+    title: 'Navratri, Kanyapujan, Bhondla, Dasra',
     month: 'October',
     category: 'Cultural & Festival',
     seasonOrTiming: 'October',
     description:
-      'Nine days of festive colour, Kanyapujan blessings, and traditional Bhondla circles with rhythmic Marathi folk songs and khirapat.',
+      'Nine days of festive colour, Kanyapujan blessings, and traditional Bhondla circles with rhythmic Marathi folk songs and khirapat and Celebrating Dussehra with Saraswati Puja, apta leaves exchange, and stories of goodness prevailing over negativity.',
     learningOutcome: 'Folk rhythm, respect & festive togetherness',
     accent: 'sky',
     photos: [
@@ -661,21 +661,9 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
       '/media/events/navratri-bhondla-2.jpeg',
       '/media/events/navratri-bhondla-4.jpeg',
       '/media/events/navratri-bhondla-5.jpeg',
+      '/media/events/dasra-1.jpeg'
     ],
   },
-  {
-    id: 'dasra',
-    title: 'Dasra',
-    month: 'October',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'October',
-    description:
-      'Celebrating Dussehra with Saraswati Puja, apta leaves exchange, and stories of goodness prevailing over negativity.',
-    learningOutcome: 'Reverence for learning & positive values',
-    accent: 'yellow',
-    photos: ['/media/events/dasra-1.jpeg'],
-  },
-
   // NOVEMBER
   {
     id: 'diwali',
@@ -736,26 +724,6 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
   },
 
   // JANUARY
-  {
-    id: 'annual-concert',
-    title: 'Annual Concert',
-    month: 'January',
-    category: 'Creative & Annual',
-    seasonOrTiming: 'January',
-    description:
-      'Our joyful annual stage celebration where every child gets an encouraging moment to sing, dance, and shine in front of proud families.',
-    learningOutcome: 'Stage confidence, teamwork & lasting memories',
-    accent: 'yellow',
-    photos: ['/media/school/students-group-2.jpeg', '/media/school/students-group-1.jpeg'],
-    videos: [
-      {
-        src: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
-        title: 'Annual Concert Celebration Video',
-        youtubeEmbedUrl: 'https://www.youtube.com/embed/uja1gLyi0MA?start=556&autoplay=1&rel=0',
-        externalUrl: 'https://www.youtube.com/watch?v=uja1gLyi0MA&t=556s',
-      },
-    ],
-  },
   {
     id: 'makar-sankrant',
     title: 'Makar Sankrant',
@@ -883,20 +851,8 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
 
   // MARCH
   {
-    id: 'holi',
-    title: 'Holi',
-    month: 'March',
-    category: 'Cultural & Festival',
-    seasonOrTiming: 'March',
-    description:
-      'Welcoming spring with joyful stories, safe flower-petal celebrations, and festive songs together.',
-    learningOutcome: 'Seasonal awareness & joyful togetherness',
-    accent: 'sky',
-    photos: ['/media/events/navratri-bhondla-1.jpeg', '/media/events/rakhi-4.jpeg'],
-  },
-  {
-    id: 'rangpanchami',
-    title: 'Rangpanchami',
+    id: 'holi & rangpanchami',
+    title: 'Holi & Rangpanchami',
     month: 'March',
     category: 'Cultural & Festival',
     seasonOrTiming: 'March',
