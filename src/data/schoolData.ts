@@ -543,27 +543,6 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     ],
   },
   {
-    id: 'independence-day',
-    title: 'Independence Day',
-    month: 'August',
-    category: 'National Day',
-    seasonOrTiming: 'August',
-    description:
-      'Children dressed in tricolour hues wearing Jai Hind badges, creating 15th August posters, and dancing together to "Nanha Munna Rahi Hoon".',
-    learningOutcome: 'Patriotism, unity & confident participation',
-    accent: 'green',
-    photos: [
-      '/media/events/independence-day-1.jpeg',
-      '/media/events/independence-day-2.jpeg',
-    ],
-    videos: [
-      {
-        src: '/media/events/independence-day-video.mp4',
-        title: 'Independence Day Celebration Dance',
-      },
-    ],
-  },
-  {
     id: 'gurupournima',
     title: 'Gurupournima',
     month: 'August',
@@ -741,11 +720,11 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     ],
   },
   {
-    id: 'republic-day',
-    title: 'Republic Day',
-    month: 'January',
-    category: 'National Day',
-    seasonOrTiming: 'January',
+    id: 'independence day and republic-day',
+    title: 'Independence Day & Republic Day',
+    month: 'August & January',
+    category: 'National Days',
+    seasonOrTiming: 'August & January',
     description:
       'Tri-colour crafts, patriotic songs, flag respect, and age-appropriate stories nurturing early love and pride for India.',
     learningOutcome: 'National pride, unity & civic respect',
@@ -753,7 +732,12 @@ export const SCHOOL_EVENTS: SchoolEvent[] = [
     photos: [
       '/media/events/independence-day-2.jpeg',
       '/media/events/independence-day-1.jpeg',
-      '/media/events/yoga-day-4.jpeg',
+    ],
+    videos: [
+      {
+        src: '/media/events/independence-day-video.mp4',
+        title: 'Independence Day Celebration Dance',
+      },
     ],
   },
 
